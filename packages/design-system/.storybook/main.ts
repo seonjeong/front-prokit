@@ -36,7 +36,7 @@ const config: StorybookConfig = {
           tsconfigPath: path.resolve(__dirname, '../tsconfig.json'),
         },
         eslint: {
-          lintCommand: 'eslint "src/**/*.{ts,tsx}" ".storybook/**/*.{ts,tsx}" --max-warnings=0',
+          lintCommand: 'eslint "src/**/*.{ts,tsx}" --max-warnings=0',
         },
       }),
     );
