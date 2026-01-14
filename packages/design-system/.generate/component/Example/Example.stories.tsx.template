@@ -1,6 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
-
 import { __COMPONENT_NAME__ } from './__COMPONENT_NAME__';
 
 const meta = {
