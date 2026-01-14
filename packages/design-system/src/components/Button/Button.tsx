@@ -17,10 +17,8 @@ function Button<T extends React.ElementType = AS>(props: Props<T>) {
     ...restProps
   } = props;
 
-  const classname = clsx({
-    [styles[classnameDefault] || classnameDefault]: true,
-    [styles.root || '']: !!styles.root,
-    [className]: className,
+  const classname = clsx(styles[classnameDefault], classnameDefault, styles.root, {
+    [className]: !!className,
   });
 
   return <View as={as} className={classname} {...restProps} />;
