@@ -14,7 +14,7 @@ function Button<T extends React.ElementType = AS>(props: Props<T>) {
 
     className,
 
-    shape,
+    shape = 'default',
 
     ...restProps
   } = props;
