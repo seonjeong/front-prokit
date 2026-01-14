@@ -9,5 +9,5 @@
       "@design-system/*": ["src/components/*"]
     }
   },
-  "include": ["src", ".storybook", ".generate"]
+  "include": ["src", ".generate"]
 }
