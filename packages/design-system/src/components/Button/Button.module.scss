@@ -1,7 +1,12 @@
 @use '../../styles/variables.scss' as variables;
 
 .ui-btn {
+  cursor: pointer;
   box-sizing: border-box;
+}
+
+.ui-btn:disabled {
+  cursor: not-allowed;
 }
 
 .root {
@@ -25,12 +30,119 @@
   color: variables.$gray0;
 }
 
+.variant-primary:hover {
+  background:
+    linear-gradient(0deg, #4c79ff, #4c79ff),
+    linear-gradient(
+      0deg,
+      var(--State-Hover, rgba(0, 0, 0, 0.1)),
+      var(--State-Hover, rgba(0, 0, 0, 0.1))
+    );
+}
+
+.variant-primary:active {
+  background:
+    linear-gradient(0deg, #4c79ff, #4c79ff),
+    linear-gradient(
+      0deg,
+      var(--State-Hover, rgba(0, 0, 0, 0.1)),
+      var(--State-Hover, rgba(0, 0, 0, 0.1))
+    );
+}
+
+.variant-primary:focus {
+  border: 1.5px solid #ff47ff;
+}
+
+.variant-primary:disabled {
+  background: #969da8;
+  color: #ccd0d6;
+}
+
 .variant-secondary {
   background: #4c79ff1a;
   color: variables.$primary;
 }
 
+.variant-secondary:hover {
+  background:
+    linear-gradient(
+      0deg,
+      var(--Background-Primary-Light, rgba(76, 121, 255, 0.1)),
+      var(--Background-Primary-Light, rgba(76, 121, 255, 0.1))
+    ),
+    linear-gradient(
+      0deg,
+      var(--State-Hover, rgba(0, 0, 0, 0.1)),
+      var(--State-Hover, rgba(0, 0, 0, 0.1))
+    );
+  color: variables.$primary;
+}
+
+.variant-secondary:active {
+  background:
+    linear-gradient(
+      0deg,
+      var(--Background-Primary-Light, rgba(76, 121, 255, 0.1)),
+      var(--Background-Primary-Light, rgba(76, 121, 255, 0.1))
+    ),
+    linear-gradient(
+      0deg,
+      var(--State-Hover, rgba(0, 0, 0, 0.1)),
+      var(--State-Hover, rgba(0, 0, 0, 0.1))
+    );
+  color: variables.$primary;
+}
+
+.variant-secondary:focus {
+  border: 1.5px solid #ff47ff;
+}
+
+.variant-secondary:disabled {
+  background: #e5e7eb;
+  color: #969da8;
+}
+
 .variant-tertiary {
   background: #f9fafb;
   color: variables.$primary;
+}
+
+.variant-tertiary:hover {
+  background:
+    linear-gradient(
+      0deg,
+      var(--Background-Primary-Light, rgba(76, 121, 255, 0.1)),
+      var(--Background-Primary-Light, rgba(76, 121, 255, 0.1))
+    ),
+    linear-gradient(
+      0deg,
+      var(--State-Hover, rgba(0, 0, 0, 0.1)),
+      var(--State-Hover, rgba(0, 0, 0, 0.1))
+    );
+  color: variables.$primary;
+}
+
+.variant-tertiary:active {
+  background:
+    linear-gradient(
+      0deg,
+      var(--Background-Primary-Light, rgba(76, 121, 255, 0.1)),
+      var(--Background-Primary-Light, rgba(76, 121, 255, 0.1))
+    ),
+    linear-gradient(
+      0deg,
+      var(--State-Hover, rgba(0, 0, 0, 0.1)),
+      var(--State-Hover, rgba(0, 0, 0, 0.1))
+    );
+  color: variables.$primary;
+}
+
+.variant-tertiary:focus {
+  border: 1.5px solid #ff47ff;
+}
+
+.variant-tertiary:disabled {
+  background: #e5e7eb;
+  color: #969da8;
 }
