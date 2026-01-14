@@ -1,4 +1,5 @@
-export type Props<T extends React.ElementType = 'div', P = {}> = {
+export type Props<T extends React.ElementType = 'div'> = {
   as?: T;
-} & Omit<React.ComponentPropsWithoutRef<T>, keyof P | 'as'> &
-  P;
+} & React.ComponentPropsWithoutRef<T>;
+
+export type PolymorphicProps<T extends React.ElementType = 'div', P = {}> = Props<T> & P;
