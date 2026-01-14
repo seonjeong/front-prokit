@@ -1,0 +1,52 @@
+/* size */
+@mixin heading {
+  font-size: 24px;
+  line-height: 1.5;
+}
+
+@mixin title {
+  font-size: 20px;
+  line-height: 1.25;
+}
+
+@mixin subTitle {
+  font-size: 18px;
+  line-height: 1.125;
+}
+
+@mixin body {
+  font-size: 16px;
+  line-height: 1;
+}
+
+@mixin bodySmall {
+  font-size: 14px;
+  line-height: 1;
+}
+
+@mixin caption {
+  font-size: 12px;
+  line-height: 1;
+}
+
+@mixin label {
+  font-size: 10 px;
+  line-height: 1;
+}
+
+/* bold */
+@mixin fontBold {
+  font-weight: 700;
+}
+
+@mixin fontSemiBold {
+  font-weight: 600;
+}
+
+@mixin fontMedium {
+  font-weight: 500;
+}
+
+@mixin fontRegular {
+  font-weight: 400;
+}
