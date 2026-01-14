@@ -2,9 +2,11 @@ import styles from './View.module.scss';
 
 import type { Props } from './View.types';
 
-function View(props: Props) {
-  const {} = props;
-  return null;
+function View<T extends React.ElementType = 'div'>(props: Props<T>) {
+  const { as, ...restProps } = props;
+  const Component = as || 'div';
+
+  return <Component {...restProps} />;
 }
 
 export { View };
