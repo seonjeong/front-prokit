@@ -19,11 +19,15 @@ function Button<T extends React.ElementType = AS>(props: Props<T>) {
     ...restProps
   } = props;
 
+  const modifiers = {
+    shape: shape && styles[`shape-${shape}`],
+  };
+
   const classname = clsx(
     styles[classnameDefault],
     classnameDefault,
     styles.root,
-    shape && { [`shape-${shape}` as keyof typeof styles]: !!shape },
+    Object.values(modifiers),
     {
       [className]: !!className,
     },
