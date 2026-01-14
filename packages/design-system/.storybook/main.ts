@@ -31,11 +31,22 @@ const config: StorybookConfig = {
     config.plugins = config.plugins ?? [];
 
     config.resolve = config.resolve ?? {};
-    config.resolve.alias = {
-      ...(config.resolve.alias ?? {}),
-      '@design-system': path.resolve(__dirname, '../src/components'),
-      '@design-system/utils': path.resolve(__dirname, '../src/utils'),
-    };
+    config.resolve.alias ??= [];
+
+    const root = path.resolve(__dirname, '..'); // packages/design-system
+
+    config.resolve.alias = [
+      // 🔴 utils 먼저 + regex
+      {
+        find: /^@design-system\/utils\/(.*)$/,
+        replacement: path.join(root, 'src/utils/$1'),
+      },
+      // 🔵 components
+      {
+        find: /^@design-system\/(.*)$/,
+        replacement: path.join(root, 'src/components/$1'),
+      },
+    ];
 
     config.plugins.push(
       checker({
