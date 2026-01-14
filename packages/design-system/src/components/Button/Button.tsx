@@ -6,6 +6,8 @@ import styles from './Button.module.scss';
 
 import type { Props, AS } from './Button.types';
 
+const classnameDefault = 'ui-btn';
+
 function Button<T extends React.ElementType = AS>(props: Props<T>) {
   const {
     as = 'button',
@@ -15,7 +17,11 @@ function Button<T extends React.ElementType = AS>(props: Props<T>) {
     ...restProps
   } = props;
 
-  const classname = clsx(className);
+  const classname = clsx({
+    [styles[classnameDefault] || classnameDefault]: true,
+    [styles.root || '']: !!styles.root,
+    [className]: className,
+  });
 
   return <View as={as} className={classname} {...restProps} />;
 }
