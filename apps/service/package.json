@@ -8,6 +8,7 @@
     "build:design-system": "npm run build -w @design-system/ui",
     "build:workspace": "npm run build:design-system",
     "build": "npm run build:workspace && tsc -b && vite build",
+    "cp:styles": "npx copyfiles -u 6 \"../../packages/design-system/src/styles/{*,**/*}\" \"./src/styles/\"",
     "lint": "eslint .",
     "preview": "vite preview"
   },
