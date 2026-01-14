@@ -1,7 +1,6 @@
-import clsx from 'clsx';
-
 import { View } from '@design-system/View';
 
+import { createClassName } from '@design-system/utils/classname';
 import styles from './Button.module.scss';
 
 import type { Props, AS } from './Button.types';
@@ -33,15 +32,12 @@ function Button<T extends React.ElementType = AS>(props: Props<T>) {
     align: align && styles[`align-${align}`],
   };
 
-  const classname = clsx(
-    styles[classnameDefault],
-    classnameDefault,
-    styles.root,
-    Object.values(modifiers),
-    {
-      [className]: !!className,
-    },
-  );
+  const classname = createClassName({
+    styles,
+    baseName: classnameDefault,
+    modifiers,
+    className,
+  });
 
   return <View as={as} className={classname} {...restProps} />;
 }

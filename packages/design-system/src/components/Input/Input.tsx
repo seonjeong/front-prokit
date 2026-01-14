@@ -1,7 +1,6 @@
-import clsx from 'clsx';
-
 import { View } from '@design-system/View';
 
+import { createClassName } from '@design-system/utils/classname';
 import styles from './Input.module.scss';
 
 import type { Props, AS } from './Input.types';
@@ -13,15 +12,12 @@ function Input<T extends React.ElementType = AS>(props: Props<T>) {
 
   const modifiers = {};
 
-  const classname = clsx(
-    styles[classnameDefault],
-    classnameDefault,
-    styles.root,
-    Object.values(modifiers),
-    {
-      [className]: !!className,
-    },
-  );
+  const classname = createClassName({
+    styles,
+    baseName: classnameDefault,
+    modifiers,
+    className,
+  });
 
   return (
     <div className={classname}>
