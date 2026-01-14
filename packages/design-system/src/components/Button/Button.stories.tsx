@@ -14,6 +14,47 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const ButtonExample: Story = {
-  args: {},
+// as
+export const ButtonExampleButton: Story = {
+  args: {
+    children: 'Button',
+    className: 'test',
+  },
+};
+
+export const ButtonExampleA: Story = {
+  args: {
+    as: 'a',
+    children: 'Button',
+  },
+};
+
+// shape
+export const DefaultExample: Story = {
+  args: {
+    children: 'Button',
+    shape: 'default',
+  },
+};
+
+// variant
+export const PrimaryExample: Story = {
+  args: {
+    children: 'Button',
+    variant: 'primary',
+  },
+};
+
+export const SecondaryExample: Story = {
+  args: {
+    children: 'Button',
+    variant: 'secondary',
+  },
+};
+
+export const TertiaryExample: Story = {
+  args: {
+    children: 'Button',
+    variant: 'tertiary',
+  },
 };
