@@ -30,6 +30,12 @@ const config: StorybookConfig = {
   viteFinal: async (config, { configType }) => {
     config.plugins = config.plugins ?? [];
 
+    config.resolve = config.resolve ?? {};
+    config.resolve.alias = {
+      ...(config.resolve.alias ?? {}),
+      '@design-system': path.resolve(__dirname, '../src/components'),
+    };
+
     config.plugins.push(
       checker({
         typescript: {
