@@ -1,7 +1,6 @@
-import clsx from 'clsx';
-
 import { View } from '@design-system/View';
 
+import { createClassName } from '@design-system/utils/classname';
 import styles from './__COMPONENT_NAME__.module.scss';
 
 import type { Props, AS } from './__COMPONENT_NAME__.types';
@@ -13,15 +12,12 @@ function __COMPONENT_NAME__<T extends React.ElementType = AS>(props: Props<T>) {
 
   const modifiers = {};
 
-  const classname = clsx(
-    styles[classnameDefault],
-    classnameDefault,
-    styles.root,
-    Object.values(modifiers),
-    {
-      [className]: !!className,
-    },
-  );
+  const classname = createClassName({
+    styles,
+    baseName: classnameDefault,
+    modifiers,
+    className,
+  });
 
   return <View as={as} className={classname} {...restProps} />;
 }
