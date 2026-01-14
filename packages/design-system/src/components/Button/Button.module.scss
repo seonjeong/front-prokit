@@ -1,3 +1,5 @@
+@use '../../styles/variables.scss' as variables;
+
 .ui-btn {
   box-sizing: border-box;
 }
@@ -13,23 +15,22 @@
   padding: 13px 16px;
   border-radius: 4px;
 
-  font-size: 18px;
-  line-height: 22px;
-  font-weight: 600;
+  @include variables.subTitle;
+  @include variables.fontSemiBold;
 }
 
 // variant
 .variant-primary {
-  background: #4c79ff;
-  color: #ffffff;
+  background: variables.$primary;
+  color: variables.$gray0;
 }
 
 .variant-secondary {
   background: #4c79ff1a;
-  color: #4c79ff;
+  color: variables.$primary;
 }
 
 .variant-tertiary {
   background: #f9fafb;
-  color: #4c79ff;
+  color: variables.$primary;
 }
