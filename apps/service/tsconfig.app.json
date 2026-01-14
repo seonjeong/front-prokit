@@ -27,6 +27,7 @@
     "baseUrl": ".",
     "paths": {
       "@design-system": ["../../packages/design-system/src"],
+      "@design-system/*": ["../../packages/design-system/src/components/*"],
       "@api-docs": ["../../packages/api-docs/src"],
       "@/*": ["./src/*"]
     }

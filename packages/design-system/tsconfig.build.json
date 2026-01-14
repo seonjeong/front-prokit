@@ -1,6 +1,7 @@
 {
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
+    "baseUrl": ".",
     "jsx": "react-jsx",
     "moduleResolution": "bundler",
     "module": "esnext",
@@ -9,7 +10,11 @@
     "verbatimModuleSyntax": true,
     "allowSyntheticDefaultImports": true,
     "declaration": true,
-    "declarationDir": "dist"
+    "declarationDir": "dist",
+    "paths": {
+      "@design-system": ["src"],
+      "@design-system/*": ["src/components/*"]
+    }
   },
   "include": ["src", ".storybook"]
 }
