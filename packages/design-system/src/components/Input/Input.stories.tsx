@@ -17,3 +17,15 @@ type Story = StoryObj<typeof meta>;
 export const InputExample: Story = {
   args: {},
 };
+
+export const InputWithValue: Story = {
+  args: {
+    value: 'Input',
+  },
+};
+
+export const InputWithPlaceholder: Story = {
+  args: {
+    placeholder: 'Input',
+  },
+};
