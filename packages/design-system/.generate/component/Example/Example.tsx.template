@@ -1,10 +1,29 @@
+import clsx from 'clsx';
+
+import { View } from '@design-system/View';
+
 import styles from './__COMPONENT_NAME__.module.scss';
 
-import type { Props } from './__COMPONENT_NAME__.types';
+import type { Props, AS } from './__COMPONENT_NAME__.types';
 
-function __COMPONENT_NAME__(props: Props) {
-  const {} = props;
-  return null;
+const classnameDefault = 'ui-__COMPONENT_NAME__';
+
+function __COMPONENT_NAME__<T extends React.ElementType = AS>(props: Props<T>) {
+  const { as = 'div', className, ...restProps } = props;
+
+  const modifiers = {};
+
+  const classname = clsx(
+    styles[classnameDefault],
+    classnameDefault,
+    styles.root,
+    Object.values(modifiers),
+    {
+      [className]: !!className,
+    },
+  );
+
+  return <View as={as} className={classname} {...restProps} />;
 }
 
 export { __COMPONENT_NAME__ };
