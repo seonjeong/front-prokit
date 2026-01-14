@@ -13,7 +13,8 @@
     "declarationDir": "dist",
     "paths": {
       "@design-system": ["src"],
-      "@design-system/*": ["src/components/*"]
+      "@design-system/*": ["src/components/*"],
+      "@design-system/utils/*": ["src/utils/*"]
     }
   },
   "include": ["src", ".storybook"]

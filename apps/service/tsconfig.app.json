@@ -28,6 +28,7 @@
     "paths": {
       "@design-system": ["../../packages/design-system/src"],
       "@design-system/*": ["../../packages/design-system/src/components/*"],
+      "@design-system/utils/*": ["../../packages/design-system/src/utils/*"],
       "@api-docs": ["../../packages/api-docs/src"],
       "@/*": ["./src/*"]
     }

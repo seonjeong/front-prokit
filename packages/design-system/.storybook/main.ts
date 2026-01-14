@@ -34,6 +34,7 @@ const config: StorybookConfig = {
     config.resolve.alias = {
       ...(config.resolve.alias ?? {}),
       '@design-system': path.resolve(__dirname, '../src/components'),
+      '@design-system/utils': path.resolve(__dirname, '../src/utils'),
     };
 
     config.plugins.push(
