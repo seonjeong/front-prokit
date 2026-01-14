@@ -15,12 +15,22 @@ function Button<T extends React.ElementType = AS>(props: Props<T>) {
     className,
 
     shape = 'default',
+    pill,
+    variant,
+    size,
+    block,
+    align,
 
     ...restProps
   } = props;
 
   const modifiers = {
     shape: shape && styles[`shape-${shape}`],
+    pill: pill && styles[`pill-${pill}`],
+    variant: variant && styles[`variant-${variant}`],
+    size: size && styles[`size-${size}`],
+    block: block && styles[`block-${block}`],
+    align: align && styles[`align-${align}`],
   };
 
   const classname = clsx(

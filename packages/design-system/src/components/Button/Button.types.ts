@@ -4,6 +4,11 @@ export type AS = 'button' | 'a';
 
 export type OwnProps = {
   shape?: 'default' | 'normal';
+  pill?: boolean;
+  variant?: 'primary' | 'secondary';
+  size?: 'middle' | 'small';
+  block?: boolean;
+  align?: 'left' | 'center' | 'right';
 };
 
 export type Props<T extends React.ElementType = AS> = PolymorphicProps<T, OwnProps>;
