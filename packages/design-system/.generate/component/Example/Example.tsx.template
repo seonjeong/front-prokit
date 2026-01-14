@@ -6,7 +6,7 @@ import styles from './__COMPONENT_NAME__.module.scss';
 
 import type { Props, AS } from './__COMPONENT_NAME__.types';
 
-const classnameDefault = 'ui-__COMPONENT_NAME__';
+const classnameDefault = 'ui-__COMPONENT_NAME_LOWER__';
 
 function __COMPONENT_NAME__<T extends React.ElementType = AS>(props: Props<T>) {
   const { as = 'div', className, ...restProps } = props;

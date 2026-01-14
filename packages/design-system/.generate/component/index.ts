@@ -19,7 +19,17 @@ fs.readdir(componentDir, (err, filelist) => {
     fs.readFile(path.resolve(componentDir, file), 'utf8', (readErr, raw) => {
       if (readErr) throw readErr;
 
-      const content = raw.replace(/__COMPONENT_NAME__/g, name);
+      const componentName = name;
+
+      const replacements = {
+        __COMPONENT_NAME__: componentName,
+        __COMPONENT_NAME_LOWER__: componentName.toLowerCase(),
+      };
+
+      let content = raw;
+      for (const [key, value] of Object.entries(replacements)) {
+        content = content.replaceAll(key, value);
+      }
 
       fs.writeFile(`${dir}/${filename}`, content, (err) => {
         if (err) throw err;
