@@ -1,0 +1,36 @@
+import { View } from '@design-system/View';
+
+import { createClassName } from '@design-system/utils/classname';
+import styles from './FormGroup.module.scss';
+
+import type { Props, AS } from './FormGroup.types';
+
+const classnameDefault = 'ui-form-group';
+
+function FormGroup<T extends React.ElementType = AS>(props: Props<T>) {
+  const { as = 'div', className, title, children, right, bottom, ...restProps } = props;
+
+  const modifiers = {};
+
+  const classname = createClassName({
+    styles,
+    baseName: classnameDefault,
+    modifiers,
+    className,
+  });
+
+  return (
+    <View as={as} className={classname} {...restProps}>
+      {title && <div className={styles.title}>{title}</div>}
+      {children && (
+        <div className={styles.box}>
+          <div className={styles.content}>{children}</div>
+          {right && <div className={styles.right}>{right}</div>}
+        </div>
+      )}
+      {bottom && <div className={styles.bottom}>{bottom}</div>}
+    </View>
+  );
+}
+
+export { FormGroup };
