@@ -14,12 +14,20 @@ function Button<T extends React.ElementType = AS>(props: Props<T>) {
 
     className,
 
+    shape,
+
     ...restProps
   } = props;
 
-  const classname = clsx(styles[classnameDefault], classnameDefault, styles.root, {
-    [className]: !!className,
-  });
+  const classname = clsx(
+    styles[classnameDefault],
+    classnameDefault,
+    styles.root,
+    shape && { [`shape-${shape}` as keyof typeof styles]: !!shape },
+    {
+      [className]: !!className,
+    },
+  );
 
   return <View as={as} className={classname} {...restProps} />;
 }
