@@ -1,4 +1,4 @@
-import './styles/common/index.css';
+import '@design-system';
 
 function App() {
   return <></>;
