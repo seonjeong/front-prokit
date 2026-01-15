@@ -58,3 +58,13 @@ const requestFetch = async <TReq extends RequestFetchRequest, TData = unknown>(
 };
 
 export default requestFetch;
+
+export const create = async () => {
+  return async <TReq extends RequestFetchRequest, TData = unknown>(
+    url: string,
+    config?: Configs<TReq>,
+  ): Promise<TData | void> => {
+    const res = await requestFetch<TReq, TData>(url, config);
+    if (res.data) return res.data;
+  };
+};
