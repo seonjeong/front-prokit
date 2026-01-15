@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import { Input } from '@design-system/Input';
+import { Input } from '@design-system/components/Input';
 import { FormGroup } from './FormGroup';
 
 const meta = {

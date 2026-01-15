@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 
-import type { PolymorphicProps } from '@design-system/View';
+import type { PolymorphicProps } from '@design-system/components/View';
 
 export type AS = 'input' | React.ElementType;
 

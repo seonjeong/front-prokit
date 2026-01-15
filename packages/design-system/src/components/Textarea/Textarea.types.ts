@@ -1,4 +1,4 @@
-import type { PolymorphicProps } from '@design-system/View';
+import type { PolymorphicProps } from '@design-system/components/View';
 
 export type AS = 'textarea' | React.ElementType;
 
