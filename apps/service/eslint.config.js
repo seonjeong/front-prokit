@@ -19,5 +19,14 @@ export default defineConfig([
       ecmaVersion: 2020,
       globals: globals.browser,
     },
+    rules: {
+      '@typescript-eslint/no-empty-object-type': [
+        'error',
+        {
+          // allowInterfaces: "with-single-extends",
+          allowInterfaces: 'always',
+        },
+      ],
+    },
   },
 ]);
