@@ -1,0 +1,1 @@
+export { requestFetch } from './requestFetch';

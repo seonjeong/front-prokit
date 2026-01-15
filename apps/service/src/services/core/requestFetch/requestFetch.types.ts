@@ -15,5 +15,5 @@ export type RequestFetchResponse<T = unknown> = {
   data?: T;
   status: number;
   headers?: Record<string, unknown>;
-  config?: Configs;
+  config?: Configs | undefined;
 };
