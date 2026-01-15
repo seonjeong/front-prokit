@@ -1,0 +1,35 @@
+@use '../../styles/variables.scss' as variables;
+
+.ui-button-link {
+  display: inline-block;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.ui-button-link:disabled {
+  cursor: not-allowed;
+}
+
+.root {
+  background: none;
+  border: none;
+  padding: 0;
+}
+
+// shape
+.shape-default {
+  color: variables.$primary;
+  @include variables.body;
+  @include variables.fontSemiBold;
+}
+
+// variant
+.variant-primary {
+  background: variables.$primary;
+  color: variables.$gray0;
+}
+
+// strong
+.strong {
+  @include variables.fontBold;
+}
