@@ -1,0 +1,42 @@
+@use '../../styles/variables.scss' as variables;
+
+.ui-checkbox {
+  display: inline-block;
+}
+
+.root {
+}
+
+.ui-checkbox input {
+  visibility: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+}
+
+// default
+.ui-checkbox input + label {
+  display: inline-block;
+  padding-left: 22px;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  height: 18px;
+  margin: 0;
+  border: none;
+  background: transparent url('./imgs/checkbox-checked-off.svg') 0 2px no-repeat;
+
+  color: #4c79ff4d;
+
+  cursor: pointer;
+}
+
+.ui-checkbox input:checked + label {
+  color: variables.$primary;
+  background: transparent url('./imgs/checkbox-checked-on.svg') 0 2px no-repeat;
+}
+
+.ui-checkbox.empty input + label {
+  padding-left: 22px;
+}
