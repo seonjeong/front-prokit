@@ -1,7 +1,9 @@
 import '@design-system';
 
+import { AppRoutes } from './routes';
+
 function App() {
-  return <></>;
+  return <AppRoutes />;
 }
 
 export default App;
