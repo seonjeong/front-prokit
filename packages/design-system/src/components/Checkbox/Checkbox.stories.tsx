@@ -17,20 +17,28 @@ type Story = StoryObj<typeof meta>;
 export const CheckboxExample: Story = {
   args: {
     id: 'CheckboxExample',
-    label: 'Checkbox',
   },
 };
 
 export const CheckboxChecked: Story = {
   args: {
     id: 'CheckboxChecked',
-    label: 'Checkbox',
     checked: true,
   },
 };
 
-export const CheckboxNoLabel: Story = {
+export const CheckboxLabelRight: Story = {
   args: {
-    id: 'CheckboxNoLabel',
+    id: 'CheckboxLabelRight',
+    label: 'Checkbox',
+    labelPosition: 'right',
+  },
+};
+
+export const CheckboxLabelLeft: Story = {
+  args: {
+    id: 'CheckboxLabelLeft',
+    label: 'Checkbox',
+    labelPosition: 'left',
   },
 };

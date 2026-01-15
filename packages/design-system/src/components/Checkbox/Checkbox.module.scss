@@ -1,42 +1,49 @@
 @use '../../styles/variables.scss' as variables;
 
 .ui-checkbox {
-  display: inline-block;
+  display: inline-flex;
+  vertical-align: middle;
 }
 
 .root {
 }
 
 .ui-checkbox input {
-  visibility: none;
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 0;
-  height: 0;
 }
 
 // default
-.ui-checkbox input + label {
+.ui-checkbox input {
   display: inline-block;
-  padding-left: 22px;
-  padding-top: 4px;
-  padding-bottom: 4px;
+  width: 18px;
   height: 18px;
   margin: 0;
+  -webkit-appearance: none; /* Chrome, Safari, Opera 대응 */
+  appearance: none; /* 표준 속성 */
   border: none;
-  background: transparent url('./imgs/checkbox-checked-off.svg') 0 2px no-repeat;
+  background: transparent url('./imgs/checkbox-checked-off.svg') 0 0 no-repeat;
 
   color: #4c79ff4d;
 
   cursor: pointer;
 }
 
-.ui-checkbox input:checked + label {
+.ui-checkbox input:checked {
   color: variables.$primary;
-  background: transparent url('./imgs/checkbox-checked-on.svg') 0 2px no-repeat;
+  background: transparent url('./imgs/checkbox-checked-on.svg') 0 0 no-repeat;
 }
 
-.ui-checkbox.empty input + label {
-  padding-left: 22px;
+.ui-checkbox label {
+  padding-top: 2px;
+  display: inline-block;
+  @include variables.bodySmall;
+  @include variables.fontMedium;
+  color: variables.$primary;
+  cursor: pointer;
+}
+
+.ui-checkbox input + label {
+  margin-left: 2px;
+}
+.ui-checkbox label + input {
+  margin-left: 2px;
 }
