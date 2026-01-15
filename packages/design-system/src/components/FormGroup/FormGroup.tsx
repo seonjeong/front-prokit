@@ -3,6 +3,8 @@ import { View } from '@design-system/View';
 import { createClassName } from '@design-system/utils/classname';
 import styles from './FormGroup.module.scss';
 
+import { Title } from './Title';
+
 import type { Props, AS } from './FormGroup.types';
 
 const classnameDefault = 'ui-form-group';
@@ -21,7 +23,7 @@ function FormGroup<T extends React.ElementType = AS>(props: Props<T>) {
 
   return (
     <View as={as} className={classname} {...restProps}>
-      {title && <div className={styles.title}>{title}</div>}
+      {title}
       {children && (
         <div className={styles.box}>
           <div className={styles.content}>{children}</div>
@@ -32,5 +34,7 @@ function FormGroup<T extends React.ElementType = AS>(props: Props<T>) {
     </View>
   );
 }
+
+FormGroup.Title = Title;
 
 export { FormGroup };

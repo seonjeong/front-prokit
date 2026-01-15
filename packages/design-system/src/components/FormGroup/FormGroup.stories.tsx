@@ -17,7 +17,16 @@ type Story = StoryObj<typeof meta>;
 
 export const FormGroupExample: Story = {
   args: {
-    title: 'Title',
+    title: <FormGroup.Title>Title</FormGroup.Title>,
+    children: <Input />,
+    right: 'Right',
+    bottom: 'Lorem ipsum dolor sit amet consectetur adipisicing elit. ',
+  },
+};
+
+export const FormGroupTitleRight: Story = {
+  args: {
+    title: <FormGroup.Title right="Title Right">Title</FormGroup.Title>,
     children: <Input />,
     right: 'Right',
     bottom: 'Lorem ipsum dolor sit amet consectetur adipisicing elit. ',
