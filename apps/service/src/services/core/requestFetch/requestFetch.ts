@@ -1,10 +1,10 @@
-import type { Configs, RequestFetchResponse } from './requestFetch.types';
+import type { Configs, RequestFetchRequest, RequestFetchResponse } from './requestFetch.types';
 
-const requestFetch = async <T = unknown>(
+const requestFetch = async <TReq extends RequestFetchRequest, TData = unknown>(
   url: string,
-  config?: Configs,
+  config?: Configs<TReq>,
   // options?: Options,
-): Promise<RequestFetchResponse<T>> => {
+): Promise<RequestFetchResponse<TReq, TData>> => {
   const { method = 'get', url: configUrl, params, query, data, headers } = config || {};
 
   let finalUrl = configUrl || url;
@@ -21,22 +21,26 @@ const requestFetch = async <T = unknown>(
 
   const customHeaders = {
     'Content-Type': 'application/json',
-    credentials: 'include',
     ...headers,
   };
 
   const res = await fetch(finalUrl, {
     method,
-    headers: customHeaders,
-    ...(data && { body: JSON.stringify(data) }),
+    ...(!!Object.values(customHeaders).filter(Boolean).length && {
+      headers: customHeaders as Record<string, string>,
+    }),
+    credentials: 'include',
+    ...(data && {
+      body: data instanceof FormData ? data : JSON.stringify(data),
+    }),
   });
 
   let responseData;
   try {
-    responseData = customHeaders['Content-Type'] === 'json' ? await res.json() : await res.text();
-  } catch (error) {
-    responseData = null;
-    throw error;
+    responseData = await res.json();
+  } catch (e) {
+    console.error(e);
+    responseData = await res.text();
   }
 
   const response = {
