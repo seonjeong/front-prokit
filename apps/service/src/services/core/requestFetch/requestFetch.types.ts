@@ -1,5 +1,11 @@
 export type Method = 'get' | 'post' | 'put' | 'delete';
 
+export type RequestFetchRequest = {
+  params?: Record<string, unknown>;
+  query?: Record<string, unknown>;
+  data?: Record<string, unknown> | FormData;
+};
+
 export type Configs = {
   method?: Method;
   url: string;
