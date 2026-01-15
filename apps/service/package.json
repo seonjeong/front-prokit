@@ -9,6 +9,8 @@
     "build:workspace": "npm run build:design-system",
     "build": "npm run build:workspace && tsc -b && vite build",
     "cp:styles": "npx copyfiles -u 6 \"../../packages/design-system/src/styles/{*,**/*}\" \"./src/styles/\"",
+    "generate:api-wrapper": "node ./src/services/.generate/index.js $1",
+    "generate:api-clean": "sh -c 'TARGET=$1; ROOT=$(npm prefix); [ -z \"$TARGET\" ] && { echo \"폴더명을 입력하세요\"; exit 1; }; rm -rf -- \"$ROOT/apps/service/src/services/api/$TARGET\" \"$ROOT/apps/service/src/services/models/$TARGET\"' sh",
     "lint": "eslint .",
     "preview": "vite preview"
   },
