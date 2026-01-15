@@ -59,7 +59,7 @@ const requestFetch = async <TReq extends RequestFetchRequest, TData = unknown>(
 
 export default requestFetch;
 
-export const create = async () => {
+export const create = () => {
   return async <TReq extends RequestFetchRequest, TData = unknown>(
     url: string,
     config?: Configs<TReq>,
