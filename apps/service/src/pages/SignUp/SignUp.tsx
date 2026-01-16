@@ -1,7 +1,64 @@
-// import styles from './SignUp.module.scss';
+import styles from './SignUp.module.scss';
+
+import { FormGroup } from '@design-system/components/FormGroup';
+import { Text } from '@design-system/components/Text';
+import { Input } from '@design-system/components/Input';
+import { Checkbox } from '@design-system/components/Checkbox';
+import { Button } from '@design-system/components/Button';
+import { ButtonLink } from '@design-system/components/ButtonLink';
 
 function SignUp() {
-  return null;
+  const formValues = { id: '', nickname: '', pw: '', confirmPW: '' };
+  const handleChange = () => {};
+
+  const { id, nickname, pw, confirmPW } = formValues;
+
+  return (
+    <div className={styles['signup-box']}>
+      <FormGroup
+        title={<FormGroup.Title>아이디</FormGroup.Title>}
+        right={
+          <Button variant="secondary" disabled={true}>
+            중복확인
+          </Button>
+        }
+        bottom={<Text></Text>}
+      >
+        <Input id="id" value={id} onChange={handleChange} />
+      </FormGroup>
+      <FormGroup
+        title={<FormGroup.Title>닉네임</FormGroup.Title>}
+        right={
+          <Button variant="secondary" disabled={true}>
+            중복확인
+          </Button>
+        }
+        bottom={<Text></Text>}
+      >
+        <Input id="nickname" value={nickname} onChange={handleChange} />
+      </FormGroup>
+      <FormGroup title={<FormGroup.Title>비밀번호</FormGroup.Title>} bottom={<Text></Text>}>
+        <Input type="password" id="pw" value={pw} onChange={handleChange} />
+      </FormGroup>
+      <FormGroup title={<FormGroup.Title>비밀번호 확인</FormGroup.Title>} bottom={<Text></Text>}>
+        <Input type="password" id="confirmPW" value={confirmPW} onChange={handleChange} />
+      </FormGroup>
+
+      <FormGroup
+        title={
+          <FormGroup.Title right={<Checkbox checked={true} onChange={() => {}} />}>
+            이용약관
+          </FormGroup.Title>
+        }
+      ></FormGroup>
+
+      <hr />
+      <div>
+        <ButtonLink>회원이신가요?</ButtonLink>
+        <ButtonLink strong>로그인 바로가기</ButtonLink>
+      </div>
+    </div>
+  );
 }
 
 export { SignUp };
