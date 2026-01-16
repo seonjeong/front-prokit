@@ -1,0 +1,70 @@
+import type { Configs, RequestFetchRequest, RequestFetchResponse } from './requestFetch.types';
+
+const requestFetch = async <TReq extends RequestFetchRequest, TData = unknown>(
+  url: string,
+  config?: Configs<TReq>,
+  // options?: Options,
+): Promise<RequestFetchResponse<TReq, TData>> => {
+  const { method = 'get', url: configUrl, params, query, data, headers } = config || {};
+
+  let finalUrl = configUrl || url;
+
+  if (params) {
+    const paramsstring = Object.values(params).join('/');
+    finalUrl += `/${paramsstring}`;
+  }
+
+  if (query) {
+    const querystring = new URLSearchParams(query as Record<string, string>).toString();
+    finalUrl += `?${querystring}`;
+  }
+
+  const customHeaders = {
+    'Content-Type': 'application/json',
+    ...headers,
+  };
+
+  const res = await fetch(finalUrl, {
+    method,
+    ...(!!Object.values(customHeaders).filter(Boolean).length && {
+      headers: customHeaders as Record<string, string>,
+    }),
+    credentials: 'include',
+    ...(data && {
+      body: data instanceof FormData ? data : JSON.stringify(data),
+    }),
+  });
+
+  let responseData;
+  try {
+    responseData = await res.json();
+  } catch (e) {
+    console.error(e);
+    responseData = await res.text();
+  }
+
+  const response = {
+    data: responseData,
+    status: res.status,
+    headers: customHeaders,
+    config,
+  };
+
+  if (res.ok) {
+    return response;
+  } else {
+    throw response;
+  }
+};
+
+export default requestFetch;
+
+export const create = () => {
+  return async <TReq extends RequestFetchRequest, TData = unknown>(
+    url: string,
+    config?: Configs<TReq>,
+  ): Promise<TData | void> => {
+    const res = await requestFetch<TReq, TData>(url, config);
+    if (res.data) return res.data;
+  };
+};
