@@ -10,8 +10,10 @@ import { Checkbox } from '@design-system/components/Checkbox';
 import { Button } from '@design-system/components/Button';
 import { ButtonLink } from '@design-system/components/ButtonLink';
 
+type SignUpFormValues = { id: string; nickname: string; pw: string; confirmPW: string };
+
 function SignUp() {
-  const [formValues, setFormValues] = useState({
+  const [formValues, setFormValues] = useState<SignUpFormValues>({
     id: '',
     nickname: '',
     pw: '',
