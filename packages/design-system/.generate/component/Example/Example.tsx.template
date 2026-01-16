@@ -1,4 +1,4 @@
-import { View } from '@design-system/View';
+import { View } from '@design-system/components/View';
 
 import { createClassName } from '@design-system/utils/classname';
 import styles from './__COMPONENT_NAME__.module.scss';

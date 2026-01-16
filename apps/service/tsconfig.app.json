@@ -26,9 +26,7 @@
     /* "noUncheckedSideEffectImports": true, */
     "baseUrl": ".",
     "paths": {
-      "@design-system": ["../../packages/design-system/src"],
-      "@design-system/*": ["../../packages/design-system/src/components/*"],
-      "@design-system/utils/*": ["../../packages/design-system/src/utils/*"],
+      "@design-system/*": ["../../packages/design-system/src/*"],
       "@api-docs": ["../../packages/api-docs/src"],
       "@/*": ["./src/*"]
     }
