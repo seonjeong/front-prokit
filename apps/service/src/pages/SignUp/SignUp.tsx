@@ -12,6 +12,13 @@ import { ButtonLink } from '@design-system/components/ButtonLink';
 
 type SignUpFormValues = { id: string; nickname: string; pw: string; confirmPW: string };
 
+type SignUpFormErrors = {
+  id: { type: string; message: string } | null;
+  nickname: { type: string; message: string } | null;
+  pw: { type: string; message: string } | null;
+  confirmPW: { type: string; message: string } | null;
+};
+
 function SignUp() {
   const [formValues, setFormValues] = useState<SignUpFormValues>({
     id: '',
@@ -28,8 +35,56 @@ function SignUp() {
     });
   };
 
+  const [formErrors, setFormErrors] = useState<SignUpFormErrors>({
+    id: null,
+    nickname: null,
+    pw: null,
+    confirmPW: null,
+  });
+  const checkValidation = () => {
+    const formErrors: SignUpFormErrors = {
+      id: null,
+      nickname: null,
+      pw: null,
+      confirmPW: null,
+    };
+
+    if (!formValues.id) {
+      formErrors.id = {
+        type: 'required',
+        message: '아이디를 입력해주세요.',
+      };
+    }
+
+    if (!formValues.nickname) {
+      formErrors.nickname = {
+        type: 'required',
+        message: '닉네임을 입력해주세요.',
+      };
+    }
+
+    if (!formValues.pw) {
+      formErrors.pw = {
+        type: 'required',
+        message: '비밀번호를 입력해주세요.',
+      };
+    }
+
+    if (!formValues.confirmPW) {
+      formErrors.confirmPW = {
+        type: 'required',
+        message: '비밀번호 확인을 입력해주세요.',
+      };
+    }
+
+    return formErrors;
+  };
+
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+
+    const formErrors = checkValidation();
+    setFormErrors(formErrors);
 
     console.log(formValues);
   };
@@ -46,7 +101,7 @@ function SignUp() {
               중복확인
             </Button>
           }
-          bottom={<Text></Text>}
+          bottom={<Text>{formErrors.id?.message}</Text>}
         >
           <Input id="id" value={id} onChange={handleChange} />
         </FormGroup>
@@ -57,14 +112,20 @@ function SignUp() {
               중복확인
             </Button>
           }
-          bottom={<Text></Text>}
+          bottom={<Text>{formErrors.nickname?.message}</Text>}
         >
           <Input id="nickname" value={nickname} onChange={handleChange} />
         </FormGroup>
-        <FormGroup title={<FormGroup.Title>비밀번호</FormGroup.Title>} bottom={<Text></Text>}>
+        <FormGroup
+          title={<FormGroup.Title>비밀번호</FormGroup.Title>}
+          bottom={<Text>{formErrors.id?.message}</Text>}
+        >
           <Input type="password" id="pw" value={pw} onChange={handleChange} />
         </FormGroup>
-        <FormGroup title={<FormGroup.Title>비밀번호 확인</FormGroup.Title>} bottom={<Text></Text>}>
+        <FormGroup
+          title={<FormGroup.Title>비밀번호 확인</FormGroup.Title>}
+          bottom={<Text>{formErrors.confirmPW?.message}</Text>}
+        >
           <Input type="password" id="confirmPW" value={confirmPW} onChange={handleChange} />
         </FormGroup>
 
