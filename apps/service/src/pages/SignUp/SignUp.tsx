@@ -1,3 +1,6 @@
+import { useState } from 'react';
+import type { ChangeEvent } from 'react';
+
 import styles from './SignUp.module.scss';
 
 import { FormGroup } from '@design-system/components/FormGroup';
@@ -8,8 +11,20 @@ import { Button } from '@design-system/components/Button';
 import { ButtonLink } from '@design-system/components/ButtonLink';
 
 function SignUp() {
-  const formValues = { id: '', nickname: '', pw: '', confirmPW: '' };
-  const handleChange = () => {};
+  const [formValues, setFormValues] = useState({
+    id: '',
+    nickname: '',
+    pw: '',
+    confirmPW: '',
+  });
+  const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
+    setFormValues((prev) => {
+      return {
+        ...prev,
+        [e.target.id]: e.target.value,
+      };
+    });
+  };
 
   const { id, nickname, pw, confirmPW } = formValues;
 
