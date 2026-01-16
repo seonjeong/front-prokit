@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react';
 
+import { SignUp } from '@/pages/SignUp';
+
 import { ROUTES } from '@/constants/routes';
 
 export type Route = {
@@ -11,4 +13,7 @@ function Dummy() {
   return null;
 }
 
-export const routes: Route[] = [{ path: ROUTES.HOME, element: <Dummy /> }];
+export const routes: Route[] = [
+  { path: ROUTES.HOME, element: <Dummy /> },
+  { path: ROUTES.SIGN_UP, element: <SignUp /> },
+];
