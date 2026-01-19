@@ -10,7 +10,7 @@ import { Checkbox } from '@design-system/components/Checkbox';
 import { Button } from '@design-system/components/Button';
 import { ButtonLink } from '@design-system/components/ButtonLink';
 
-import { checkValidation } from './validators';
+import { checkValidationResolver, schema } from './validators';
 
 export type SignUpFormValues = { id: string; nickname: string; pw: string; confirmPW: string };
 
@@ -48,7 +48,7 @@ function SignUp() {
     return (e: FormEvent<HTMLFormElement>) => {
       e.preventDefault();
 
-      const formErrors = checkValidation(formValues);
+      const formErrors = checkValidationResolver(schema)(formValues);
       setFormErrors(formErrors);
 
       const isValid = Object.values(formErrors).every((error) => error === null);
