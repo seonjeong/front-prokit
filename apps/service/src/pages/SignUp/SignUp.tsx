@@ -10,9 +10,11 @@ import { Checkbox } from '@design-system/components/Checkbox';
 import { Button } from '@design-system/components/Button';
 import { ButtonLink } from '@design-system/components/ButtonLink';
 
-type SignUpFormValues = { id: string; nickname: string; pw: string; confirmPW: string };
+import { checkValidation } from './validators';
 
-type SignUpFormErrors = {
+export type SignUpFormValues = { id: string; nickname: string; pw: string; confirmPW: string };
+
+export type SignUpFormErrors = {
   id: { type: string; message: string } | null;
   nickname: { type: string; message: string } | null;
   pw: { type: string; message: string } | null;
@@ -41,49 +43,11 @@ function SignUp() {
     pw: null,
     confirmPW: null,
   });
-  const checkValidation = () => {
-    const formErrors: SignUpFormErrors = {
-      id: null,
-      nickname: null,
-      pw: null,
-      confirmPW: null,
-    };
-
-    if (!formValues.id) {
-      formErrors.id = {
-        type: 'required',
-        message: '아이디를 입력해주세요.',
-      };
-    }
-
-    if (!formValues.nickname) {
-      formErrors.nickname = {
-        type: 'required',
-        message: '닉네임을 입력해주세요.',
-      };
-    }
-
-    if (!formValues.pw) {
-      formErrors.pw = {
-        type: 'required',
-        message: '비밀번호를 입력해주세요.',
-      };
-    }
-
-    if (!formValues.confirmPW) {
-      formErrors.confirmPW = {
-        type: 'required',
-        message: '비밀번호 확인을 입력해주세요.',
-      };
-    }
-
-    return formErrors;
-  };
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    const formErrors = checkValidation();
+    const formErrors = checkValidation(formValues);
     setFormErrors(formErrors);
 
     console.log(formValues);
