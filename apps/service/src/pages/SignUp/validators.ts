@@ -1,7 +1,7 @@
-import type { SignUpFormValues, SignUpFormErrors } from './SignUp';
+import type { FormErrors } from './SignUp';
 
-export const checkValidation = (formValues: SignUpFormValues) => {
-  const formErrors: SignUpFormErrors = {
+export const checkValidation = <FormValues>(formValues: FormValues) => {
+  const formErrors: FormErrors<FormValues> = {
     id: null,
     nickname: null,
     pw: null,

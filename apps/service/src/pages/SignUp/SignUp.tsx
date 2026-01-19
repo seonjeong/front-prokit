@@ -14,11 +14,8 @@ import { checkValidation } from './validators';
 
 export type SignUpFormValues = { id: string; nickname: string; pw: string; confirmPW: string };
 
-export type SignUpFormErrors = {
-  id: { type: string; message: string } | null;
-  nickname: { type: string; message: string } | null;
-  pw: { type: string; message: string } | null;
-  confirmPW: { type: string; message: string } | null;
+export type FormErrors<FormValues> = {
+  [fieldKey in keyof FormValues]: { type: string; message: string } | null;
 };
 
 function SignUp() {
@@ -37,7 +34,7 @@ function SignUp() {
     });
   };
 
-  const [formErrors, setFormErrors] = useState<SignUpFormErrors>({
+  const [formErrors, setFormErrors] = useState<FormErrors<SignUpFormValues>>({
     id: null,
     nickname: null,
     pw: null,
