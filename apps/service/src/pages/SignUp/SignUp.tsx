@@ -41,13 +41,31 @@ function SignUp() {
     confirmPW: null,
   });
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
+  const handleSubmit = (
+    onValid: (values: SignUpFormValues) => void,
+    onInvalid: (errors: FormErrors<SignUpFormValues>) => void,
+  ) => {
+    return (e: FormEvent<HTMLFormElement>) => {
+      e.preventDefault();
 
-    const formErrors = checkValidation(formValues);
-    setFormErrors(formErrors);
+      const formErrors = checkValidation(formValues);
+      setFormErrors(formErrors);
 
-    console.log(formValues);
+      const isValid = Object.values(formErrors).every((error) => error === null);
+
+      if (isValid) {
+        onValid(formValues);
+      } else {
+        onInvalid(formErrors);
+      }
+    };
+  };
+
+  const onValid = (values: SignUpFormValues) => {
+    console.log(values);
+  };
+  const onInvalid = (errors: FormErrors<SignUpFormValues>) => {
+    console.error(errors);
   };
 
   const { id, nickname, pw, confirmPW } = formValues;
@@ -101,7 +119,7 @@ function SignUp() {
         <hr />
         <div>
           <ButtonLink>회원이신가요?</ButtonLink>
-          <ButtonLink strong onClick={handleSubmit}>
+          <ButtonLink strong onClick={handleSubmit(onValid, onInvalid)}>
             로그인 바로가기
           </ButtonLink>
         </div>
