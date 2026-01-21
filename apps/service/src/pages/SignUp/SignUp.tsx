@@ -16,10 +16,20 @@ import { getSignUpCheckEmail } from '@/services/api/signUp';
 import { useSignUp } from './useSignUp';
 
 function SignUp() {
-  const { values, touched, errors, register, errorMessage, handleSubmit, onValid, onInvalid } =
-    useSignUp();
+  const {
+    values,
+    touched,
+    errors,
+    register,
+    errorMessage,
+    onServerError,
+    handleSubmit,
+    onValid,
+    onInvalid,
+  } = useSignUp();
 
   const [emailCheck, setEmailCheck] = useState(false);
+  const [emailCheckError, setEmailCheckError] = useState('');
   const handleEmailCheck = async (e: MouseEvent) => {
     e.preventDefault();
 
@@ -27,13 +37,15 @@ function SignUp() {
       const data = await getSignUpCheckEmail({
         query: { email: values.id },
       });
-      if (data?.success) {
+      if (data?.available) {
         setEmailCheck(true);
       } else {
-        console.log(data);
+        if (data?.message) setEmailCheckError(data?.message);
       }
     } catch (error) {
-      if (error instanceof RequestFetchError) console.error(error);
+      if (error instanceof RequestFetchError) {
+        onServerError(error.data?.error?.message);
+      }
     }
   };
 
@@ -49,7 +61,7 @@ function SignUp() {
               중복확인
             </Button>
           }
-          bottom={<Text>{touched.id && errors.id?.message}</Text>}
+          bottom={<Text>{touched.id && (emailCheckError || errors.id?.message)}</Text>}
         >
           <Input {...register('id')} />
         </FormGroup>

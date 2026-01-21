@@ -13,6 +13,7 @@ export const useSignUp = () => {
     errors,
     register,
     errorMessage,
+    onServerError,
     handleSubmit,
     onValid,
     onInvalid,
