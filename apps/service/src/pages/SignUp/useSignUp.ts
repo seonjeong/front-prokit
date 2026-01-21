@@ -5,9 +5,10 @@ import type { FormErrors } from '@/hooks/useFormValues';
 
 import { postSignUp } from '@/services/api/signUp';
 
+import { toSignUpRequest } from './toSignUpRequest';
 import { schema } from './validators';
 
-type SignUpFormValues = {
+export type SignUpFormValues = {
   id: string;
   nickname: string;
   pw: string;
@@ -28,7 +29,10 @@ export const useSignUp = () => {
   });
 
   const onValid = async (values: SignUpFormValues) => {
-    await postSignUp({ data: values });
+    await postSignUp({
+      data: toSignUpRequest(values),
+    });
+
     navigate('/login');
   };
   const onInvalid = (errors: FormErrors<SignUpFormValues>) => {
