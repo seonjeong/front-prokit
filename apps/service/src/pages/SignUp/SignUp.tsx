@@ -10,7 +10,7 @@ import { ButtonLink } from '@design-system/components/ButtonLink';
 import { useSignUp } from './useSignUp';
 
 function SignUp() {
-  const { errors, handleSubmit, register, onValid, onInvalid } = useSignUp();
+  const { errors, register, handleSubmit, onValid, onInvalid } = useSignUp();
 
   return (
     <div className={styles['signup-box']}>

@@ -37,8 +37,8 @@ export const useSignUp = () => {
 
   return {
     errors,
-    handleSubmit,
     register,
+    handleSubmit,
     onValid,
     onInvalid,
   };
