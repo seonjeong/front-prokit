@@ -8,6 +8,10 @@ export type FormErrors<FormValues> = {
   [fieldKey in keyof FormValues]: { type: string; message: string } | null;
 };
 
+export type FormTouched<FormValues> = {
+  [fieldKey in keyof FormValues]: boolean;
+};
+
 export type Validator = {
   type: string;
   validator: (value: unknown) => false | true;
@@ -35,6 +39,7 @@ export type HandleSubmit = (
 export type Return<FormValues extends Record<string, unknown>> = {
   values: FormValues;
   errors: FormErrors<FormValues>;
+  touched: FormTouched<FormValues>;
   register: Register;
   handleSubmit: HandleSubmit;
 };

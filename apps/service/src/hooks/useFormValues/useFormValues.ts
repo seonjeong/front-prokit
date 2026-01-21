@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import type { ChangeEvent, FormEvent } from 'react';
+import type { ChangeEvent, FocusEvent, FormEvent } from 'react';
 
-import type { Options, Return, FormErrors } from './useFormValues.types';
+import type { Options, Return, FormTouched, FormErrors } from './useFormValues.types';
 
 export const useFormValues = <FormValues extends Record<string, unknown>>({
   initialValues,
@@ -13,6 +13,21 @@ export const useFormValues = <FormValues extends Record<string, unknown>>({
       return {
         ...prev,
         [e.target.id]: e.target.value,
+      };
+    });
+  };
+
+  const [formTouched, setFormTouched] = useState<FormTouched<FormValues>>(
+    (Object.keys(formValues) as (keyof FormValues)[]).reduce((acc, fieldKey) => {
+      acc[fieldKey] = false;
+      return acc;
+    }, {} as FormTouched<FormValues>),
+  );
+  const handleBlur = (e: FocusEvent<HTMLInputElement>) => {
+    setFormTouched((prev) => {
+      return {
+        ...prev,
+        [e.target.id]: true,
       };
     });
   };
@@ -49,12 +64,14 @@ export const useFormValues = <FormValues extends Record<string, unknown>>({
       id: name,
       value: formValues[name] as string,
       onChange: handleChange,
+      onBlur: handleBlur,
     };
   };
 
   return {
     values: formValues,
     errors: formErrors,
+    touched: formTouched,
     register,
     handleSubmit,
   };
