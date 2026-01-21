@@ -1,4 +1,4 @@
-import type { SignUpFormValues } from './useSignUp';
+import type { SignUpFormValues } from './useSignUpForm';
 import type { PostSignUpBody } from '@/services/models/signUp';
 
 export const toSignUpRequest = ({

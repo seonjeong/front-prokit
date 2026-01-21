@@ -1,0 +1,22 @@
+import { useFormValues, checkValidationResolver } from '@/hooks/useFormValues';
+
+import { schema } from './validators';
+
+export type SignUpFormValues = {
+  id: string;
+  nickname: string;
+  pw: string;
+  confirmPW: string;
+};
+
+export const useSignUpForm = () => {
+  return useFormValues<SignUpFormValues>({
+    initialValues: {
+      id: '',
+      nickname: '',
+      pw: '',
+      confirmPW: '',
+    },
+    resolver: checkValidationResolver(schema),
+  });
+};
