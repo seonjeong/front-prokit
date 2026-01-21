@@ -34,7 +34,7 @@ export type Register = (name: string) => {
   onChange: (e: ChangeEvent<HTMLInputElement>) => void;
 };
 
-export type HandleSubmit = (
+export type HandleSubmit<FormValues> = (
   onValid: (values: FormValues) => void,
   onInvalid: (errors: FormErrors<FormValues>) => void,
 ) => (e: FormEvent<HTMLFormElement>) => void;
@@ -44,5 +44,5 @@ export type Return<FormValues extends Record<string, unknown>> = {
   errors: FormErrors<FormValues>;
   touched: FormTouched<FormValues>;
   register: Register;
-  handleSubmit: HandleSubmit;
+  handleSubmit: HandleSubmit<FormValues>;
 };
