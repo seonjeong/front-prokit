@@ -18,5 +18,6 @@ export const useSignUpForm = () => {
       confirmPW: '',
     },
     resolver: checkValidationResolver(schema),
+    mode: 'onChange',
   });
 };
