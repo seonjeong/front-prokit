@@ -1,0 +1,40 @@
+import type { ChangeEvent, FormEvent } from 'react';
+
+export type Value = string | number | readonly string[] | undefined;
+
+export type FormValues = Record<string, unknown>;
+
+export type FormErrors<FormValues> = {
+  [fieldKey in keyof FormValues]: { type: string; message: string } | null;
+};
+
+export type Validator = {
+  type: string;
+  validator: (value: unknown) => false | true;
+  message: string;
+};
+
+export type Options<FormValues> = {
+  initialValues: FormValues;
+  resolver: <FormValues extends Record<string, unknown>>(
+    formValues: FormValues,
+  ) => FormErrors<FormValues>;
+};
+
+export type Register = (name: string) => {
+  id: string;
+  value: Value;
+  onChange: (e: ChangeEvent<HTMLInputElement>) => void;
+};
+
+export type HandleSubmit = (
+  onValid: (values: FormValues) => void,
+  onInvalid: (errors: FormErrors<FormValues>) => void,
+) => (e: FormEvent<HTMLFormElement>) => void;
+
+export type Return<FormValues extends Record<string, unknown>> = {
+  values: FormValues;
+  errors: FormErrors<FormValues>;
+  register: Register;
+  handleSubmit: HandleSubmit;
+};
