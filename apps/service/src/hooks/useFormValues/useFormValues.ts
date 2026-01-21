@@ -6,7 +6,7 @@ import type { Options, Return, FormTouched, FormErrors } from './useFormValues.t
 export const useFormValues = <FormValues extends Record<string, unknown>>({
   initialValues,
   resolver,
-  mode,
+  mode = 'onSubmit',
 }: Options<FormValues>): Return<FormValues> => {
   const [formValues, setFormValues] = useState<FormValues>(initialValues);
   const handleChange = (e: ChangeEvent<HTMLInputElement>) => {

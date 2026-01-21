@@ -18,14 +18,14 @@ export type Validator = {
   message: string;
 };
 
-type Mode = 'onChange' | 'onSubmit';
+type Mode = 'onSubmit' | 'onChange';
 
 export type Options<FormValues> = {
   initialValues: FormValues;
   resolver: <FormValues extends Record<string, unknown>>(
     formValues: FormValues,
   ) => FormErrors<FormValues>;
-  mode: Mode;
+  mode?: Mode;
 };
 
 export type Register = (name: string) => {
