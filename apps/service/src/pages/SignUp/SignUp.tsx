@@ -11,7 +11,7 @@ import { Button } from '@design-system/components/Button';
 import { ButtonLink } from '@design-system/components/ButtonLink';
 
 import { RequestFetchError } from '@/services/core';
-import { getSignUpCheckEmail } from '@/services/api/signUp';
+import { getSignUpCheckEmail, getSignUpCheckNickname } from '@/services/api/signUp';
 
 import { useSignUp } from './useSignUp';
 
@@ -49,7 +49,29 @@ function SignUp() {
     }
   };
 
-  const isValid = Object.values(errors).every((error) => error === null) && emailCheck;
+  const [nicknameCheck, setNicknameCheck] = useState(false);
+  const [nicknameCheckError, setNicknameCheckError] = useState('');
+  const handleNicknameCheck = async (e: MouseEvent) => {
+    e.preventDefault();
+
+    try {
+      const data = await getSignUpCheckNickname({
+        query: { nickname: values.nickname },
+      });
+      if (data?.available) {
+        setNicknameCheck(true);
+      } else {
+        if (data?.message) setNicknameCheckError(data?.message);
+      }
+    } catch (error) {
+      if (error instanceof RequestFetchError) {
+        onServerError(error.data?.error?.message);
+      }
+    }
+  };
+
+  const isValid =
+    Object.values(errors).every((error) => error === null) && emailCheck && nicknameCheck;
 
   return (
     <div className={styles['signup-box']}>
@@ -68,11 +90,17 @@ function SignUp() {
         <FormGroup
           title={<FormGroup.Title>닉네임</FormGroup.Title>}
           right={
-            <Button variant="secondary" disabled={true}>
+            <Button
+              variant="secondary"
+              disabled={errors.nickname !== null}
+              onClick={handleNicknameCheck}
+            >
               중복확인
             </Button>
           }
-          bottom={<Text>{touched.nickname && errors.nickname?.message}</Text>}
+          bottom={
+            <Text>{touched.nickname && (nicknameCheckError || errors.nickname?.message)}</Text>
+          }
         >
           <Input {...register('nickname')} />
         </FormGroup>
