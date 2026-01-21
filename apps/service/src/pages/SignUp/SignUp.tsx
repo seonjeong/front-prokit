@@ -1,3 +1,6 @@
+import { useState } from 'react';
+import type { MouseEvent } from 'react';
+
 import styles from './SignUp.module.scss';
 
 import { FormGroup } from '@design-system/components/FormGroup';
@@ -7,10 +10,34 @@ import { Checkbox } from '@design-system/components/Checkbox';
 import { Button } from '@design-system/components/Button';
 import { ButtonLink } from '@design-system/components/ButtonLink';
 
+import { RequestFetchError } from '@/services/core';
+import { getSignUpCheckEmail } from '@/services/api/signUp';
+
 import { useSignUp } from './useSignUp';
 
 function SignUp() {
-  const { touched, errors, register, errorMessage, handleSubmit, onValid, onInvalid } = useSignUp();
+  const { values, touched, errors, register, errorMessage, handleSubmit, onValid, onInvalid } =
+    useSignUp();
+
+  const [emailCheck, setEmailCheck] = useState(false);
+  const handleEmailCheck = async (e: MouseEvent) => {
+    e.preventDefault();
+
+    try {
+      const data = await getSignUpCheckEmail({
+        query: { email: values.id },
+      });
+      if (data?.success) {
+        setEmailCheck(true);
+      } else {
+        console.log(data);
+      }
+    } catch (error) {
+      if (error instanceof RequestFetchError) console.error(error);
+    }
+  };
+
+  const isValid = Object.values(errors).every((error) => error === null) && emailCheck;
 
   return (
     <div className={styles['signup-box']}>
@@ -18,7 +45,7 @@ function SignUp() {
         <FormGroup
           title={<FormGroup.Title>아이디</FormGroup.Title>}
           right={
-            <Button variant="secondary" disabled={true}>
+            <Button variant="secondary" disabled={errors.id !== null} onClick={handleEmailCheck}>
               중복확인
             </Button>
           }
@@ -62,7 +89,7 @@ function SignUp() {
         {errorMessage}
         <div>
           <ButtonLink>회원이신가요?</ButtonLink>
-          <ButtonLink strong onClick={handleSubmit(onValid, onInvalid)}>
+          <ButtonLink strong onClick={handleSubmit(onValid, onInvalid)} disabled={!isValid}>
             로그인 바로가기
           </ButtonLink>
         </div>
