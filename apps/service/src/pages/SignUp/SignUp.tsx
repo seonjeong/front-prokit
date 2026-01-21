@@ -1,6 +1,3 @@
-import { useFormValues, checkValidationResolver } from '@/hooks/useFormValues';
-import type { FormErrors } from '@/hooks/useFormValues';
-
 import styles from './SignUp.module.scss';
 
 import { FormGroup } from '@design-system/components/FormGroup';
@@ -10,32 +7,10 @@ import { Checkbox } from '@design-system/components/Checkbox';
 import { Button } from '@design-system/components/Button';
 import { ButtonLink } from '@design-system/components/ButtonLink';
 
-import { schema } from './validators';
-
-type SignUpFormValues = {
-  id: string;
-  nickname: string;
-  pw: string;
-  confirmPW: string;
-};
+import { useSignUp } from './useSignUp';
 
 function SignUp() {
-  const { errors, handleSubmit, register } = useFormValues<SignUpFormValues>({
-    initialValues: {
-      id: '',
-      nickname: '',
-      pw: '',
-      confirmPW: '',
-    },
-    resolver: checkValidationResolver(schema),
-  });
-
-  const onValid = (values: SignUpFormValues) => {
-    console.log(values);
-  };
-  const onInvalid = (errors: FormErrors<SignUpFormValues>) => {
-    console.error(errors);
-  };
+  const { errors, handleSubmit, register, onValid, onInvalid } = useSignUp();
 
   return (
     <div className={styles['signup-box']}>
