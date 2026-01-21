@@ -10,7 +10,7 @@ import { ButtonLink } from '@design-system/components/ButtonLink';
 import { useSignUp } from './useSignUp';
 
 function SignUp() {
-  const { errors, register, handleSubmit, onValid, onInvalid } = useSignUp();
+  const { errors, register, errorMessage, handleSubmit, onValid, onInvalid } = useSignUp();
 
   return (
     <div className={styles['signup-box']}>
@@ -59,6 +59,7 @@ function SignUp() {
         ></FormGroup>
 
         <hr />
+        {errorMessage}
         <div>
           <ButtonLink>회원이신가요?</ButtonLink>
           <ButtonLink strong onClick={handleSubmit(onValid, onInvalid)}>

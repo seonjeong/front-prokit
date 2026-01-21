@@ -1,8 +1,10 @@
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
 import { useFormValues, checkValidationResolver } from '@/hooks/useFormValues';
 import type { FormErrors } from '@/hooks/useFormValues';
 
+import { RequestFetchError } from '@/services/core';
 import { postSignUp } from '@/services/api/signUp';
 
 import { toSignUpRequest } from './toSignUpRequest';
@@ -28,12 +30,20 @@ export const useSignUp = () => {
     resolver: checkValidationResolver(schema),
   });
 
-  const onValid = async (values: SignUpFormValues) => {
-    await postSignUp({
-      data: toSignUpRequest(values),
-    });
+  const [errorMessage, setErrorMessage] = useState<string | undefined>();
 
-    navigate('/login');
+  const onValid = async (values: SignUpFormValues) => {
+    try {
+      await postSignUp({
+        data: toSignUpRequest(values),
+      });
+
+      navigate('/login');
+    } catch (e) {
+      if (e instanceof RequestFetchError) {
+        setErrorMessage(e.data?.error?.message);
+      }
+    }
   };
   const onInvalid = (errors: FormErrors<SignUpFormValues>) => {
     console.error('onInvalid', errors);
@@ -42,6 +52,7 @@ export const useSignUp = () => {
   return {
     errors,
     register,
+    errorMessage,
     handleSubmit,
     onValid,
     onInvalid,
