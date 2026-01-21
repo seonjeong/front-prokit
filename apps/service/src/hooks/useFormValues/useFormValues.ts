@@ -47,6 +47,15 @@ export const useFormValues = <FormValues extends Record<string, unknown>>({
     return (e: FormEvent<HTMLFormElement>) => {
       e.preventDefault();
 
+      const formTouched = (Object.keys(formValues) as (keyof FormValues)[]).reduce(
+        (acc, fieldKey) => {
+          acc[fieldKey] = true;
+          return acc;
+        },
+        {} as FormTouched<FormValues>,
+      );
+      setFormTouched(formTouched);
+
       const formErrors = resolver(formValues);
       setFormErrors(formErrors);
 
