@@ -1,14 +1,14 @@
 import { useState, useEffect } from 'react';
 import type { ChangeEvent, FocusEvent, FormEvent } from 'react';
 
-import type { Options, Return, FormTouched, FormErrors } from './useFormValues.types';
+import type { Options, Return, FormValues, FormTouched, FormErrors } from './useFormValues.types';
 
-export const useFormValues = <FormValues extends Record<string, unknown>>({
+export const useFormValues = <TFormValues extends FormValues>({
   initialValues,
   resolver,
   mode = 'onSubmit',
-}: Options<FormValues>): Return<FormValues> => {
-  const [formValues, setFormValues] = useState<FormValues>(initialValues);
+}: Options<TFormValues>): Return<TFormValues> => {
+  const [formValues, setFormValues] = useState<TFormValues>(initialValues);
   const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
     setFormValues((prev) => {
       return {
@@ -18,11 +18,11 @@ export const useFormValues = <FormValues extends Record<string, unknown>>({
     });
   };
 
-  const [formTouched, setFormTouched] = useState<FormTouched<FormValues>>(
-    (Object.keys(formValues) as (keyof FormValues)[]).reduce((acc, fieldKey) => {
+  const [formTouched, setFormTouched] = useState<FormTouched<TFormValues>>(
+    (Object.keys(formValues) as (keyof TFormValues)[]).reduce((acc, fieldKey) => {
       acc[fieldKey] = false;
       return acc;
-    }, {} as FormTouched<FormValues>),
+    }, {} as FormTouched<TFormValues>),
   );
   const handleBlur = (e: FocusEvent<HTMLInputElement>) => {
     setFormTouched((prev) => {
@@ -33,26 +33,26 @@ export const useFormValues = <FormValues extends Record<string, unknown>>({
     });
   };
 
-  const [formErrors, setFormErrors] = useState<FormErrors<FormValues>>(
-    (Object.keys(formValues) as (keyof FormValues)[]).reduce((acc, fieldKey) => {
+  const [formErrors, setFormErrors] = useState<FormErrors<TFormValues>>(
+    (Object.keys(formValues) as (keyof TFormValues)[]).reduce((acc, fieldKey) => {
       acc[fieldKey] = null;
       return acc;
-    }, {} as FormErrors<FormValues>),
+    }, {} as FormErrors<TFormValues>),
   );
 
   const handleSubmit = (
-    onValid: (values: FormValues) => void,
-    onInvalid: (errors: FormErrors<FormValues>) => void,
+    onValid: (values: TFormValues) => void,
+    onInvalid: (errors: FormErrors<TFormValues>) => void,
   ) => {
     return (e: FormEvent<HTMLFormElement>) => {
       e.preventDefault();
 
-      const formTouched = (Object.keys(formValues) as (keyof FormValues)[]).reduce(
+      const formTouched = (Object.keys(formValues) as (keyof TFormValues)[]).reduce(
         (acc, fieldKey) => {
           acc[fieldKey] = true;
           return acc;
         },
-        {} as FormTouched<FormValues>,
+        {} as FormTouched<TFormValues>,
       );
       setFormTouched(formTouched);
 
