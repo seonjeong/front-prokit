@@ -1,5 +1,9 @@
+import { useNavigate } from 'react-router-dom';
+
 import { useFormValues, checkValidationResolver } from '@/hooks/useFormValues';
 import type { FormErrors } from '@/hooks/useFormValues';
+
+import { postSignUp } from '@/services/api/signUp';
 
 import { schema } from './validators';
 
@@ -11,6 +15,8 @@ type SignUpFormValues = {
 };
 
 export const useSignUp = () => {
+  const navigate = useNavigate();
+
   const { errors, handleSubmit, register } = useFormValues<SignUpFormValues>({
     initialValues: {
       id: '',
@@ -21,11 +27,12 @@ export const useSignUp = () => {
     resolver: checkValidationResolver(schema),
   });
 
-  const onValid = (values: SignUpFormValues) => {
-    console.log(values);
+  const onValid = async (values: SignUpFormValues) => {
+    await postSignUp({ data: values });
+    navigate('/login');
   };
   const onInvalid = (errors: FormErrors<SignUpFormValues>) => {
-    console.error(errors);
+    console.error('onInvalid', errors);
   };
 
   return {
