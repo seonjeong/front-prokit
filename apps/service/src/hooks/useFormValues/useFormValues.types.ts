@@ -4,12 +4,12 @@ export type Value = string | number | readonly string[] | undefined;
 
 export type FormValues = Record<string, unknown>;
 
-export type FormErrors<FormValues> = {
-  [fieldKey in keyof FormValues]: { type: string; message: string } | null;
+export type FormErrors<TFormValues> = {
+  [fieldKey in keyof TFormValues]: { type: string; message: string } | null;
 };
 
-export type FormTouched<FormValues> = {
-  [fieldKey in keyof FormValues]: boolean;
+export type FormTouched<TFormValues> = {
+  [fieldKey in keyof TFormValues]: boolean;
 };
 
 export type Validator = {
@@ -20,11 +20,9 @@ export type Validator = {
 
 type Mode = 'onSubmit' | 'onChange';
 
-export type Options<FormValues> = {
-  initialValues: FormValues;
-  resolver: <FormValues extends Record<string, unknown>>(
-    formValues: FormValues,
-  ) => FormErrors<FormValues>;
+export type Options<TFormValues extends FormValues> = {
+  initialValues: TFormValues;
+  resolver: <TFormValues extends FormValues>(formValues: TFormValues) => FormErrors<TFormValues>;
   mode?: Mode;
 };
 
@@ -34,15 +32,15 @@ export type Register = (name: string) => {
   onChange: (e: ChangeEvent<HTMLInputElement>) => void;
 };
 
-export type HandleSubmit<FormValues> = (
-  onValid: (values: FormValues) => void,
-  onInvalid: (errors: FormErrors<FormValues>) => void,
+export type HandleSubmit<TFormValues extends FormValues> = (
+  onValid: (values: TFormValues) => void,
+  onInvalid: (errors: FormErrors<TFormValues>) => void,
 ) => (e: FormEvent<HTMLFormElement>) => void;
 
-export type Return<FormValues extends Record<string, unknown>> = {
-  values: FormValues;
-  errors: FormErrors<FormValues>;
-  touched: FormTouched<FormValues>;
+export type Return<TFormValues extends FormValues> = {
+  values: TFormValues;
+  errors: FormErrors<TFormValues>;
+  touched: FormTouched<TFormValues>;
   register: Register;
-  handleSubmit: HandleSubmit<FormValues>;
+  handleSubmit: HandleSubmit<TFormValues>;
 };
