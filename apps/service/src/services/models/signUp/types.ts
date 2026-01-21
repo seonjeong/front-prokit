@@ -24,7 +24,11 @@ export interface PostSignUpRequestDto {
 
 export interface PostSignUpResponseDto {
   success: boolean;
-  message: string;
+  message?: string;
+  error?: {
+    message: string;
+    statusCode: number;
+  };
 }
 
 export interface PostSignUpModel {}
