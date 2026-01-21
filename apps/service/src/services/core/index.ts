@@ -1,4 +1,4 @@
-export { instance } from './requestFetch';
+export { RequestFetchError, instance } from './requestFetch';
 export type { RequestFetchRequest, RequestFetchResponse } from './requestFetch';
 
 export { useLoadData } from './useLoadData';

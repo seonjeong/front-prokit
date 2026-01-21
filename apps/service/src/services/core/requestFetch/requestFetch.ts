@@ -1,3 +1,5 @@
+import { RequestFetchError } from './RequestFetchError';
+
 import type { Configs, RequestFetchRequest, RequestFetchResponse } from './requestFetch.types';
 
 const requestFetch = async <TReq extends RequestFetchRequest, TData = unknown>(
@@ -53,7 +55,7 @@ const requestFetch = async <TReq extends RequestFetchRequest, TData = unknown>(
   if (res.ok) {
     return response;
   } else {
-    throw response;
+    throw new RequestFetchError<TData>(response);
   }
 };
 
