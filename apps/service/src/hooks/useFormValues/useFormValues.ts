@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import type { ChangeEvent, FocusEvent, FormEvent } from 'react';
 
 import type { Options, Return, FormTouched, FormErrors } from './useFormValues.types';
@@ -6,6 +6,7 @@ import type { Options, Return, FormTouched, FormErrors } from './useFormValues.t
 export const useFormValues = <FormValues extends Record<string, unknown>>({
   initialValues,
   resolver,
+  mode,
 }: Options<FormValues>): Return<FormValues> => {
   const [formValues, setFormValues] = useState<FormValues>(initialValues);
   const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
@@ -67,6 +68,12 @@ export const useFormValues = <FormValues extends Record<string, unknown>>({
       onBlur: handleBlur,
     };
   };
+
+  useEffect(() => {
+    if (mode !== 'onChange') return;
+    const formErrors = resolver(formValues);
+    setFormErrors(formErrors);
+  }, [mode, resolver, formValues]);
 
   return {
     values: formValues,
