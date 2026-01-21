@@ -19,9 +19,9 @@ export const useSignUpAction = ({ onServerError }: Options) => {
       });
 
       navigate('/login');
-    } catch (e) {
-      if (e instanceof RequestFetchError) {
-        onServerError(e.data?.error?.message);
+    } catch (error) {
+      if (error instanceof RequestFetchError) {
+        onServerError(error.data?.error?.message);
       }
     }
   };
