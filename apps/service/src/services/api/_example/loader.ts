@@ -12,7 +12,7 @@ export const useMethodA = (
   const loadData = useLoadData<ApiTypes.ExampleResponseDto>({
     queryKey: [endpoint.methodA],
     queryFn: async () => {
-      return await methodA<ApiTypes.ExampleResponseDto>(config);
+      return await methodA<ApiTypes.ExampleRequestDto>(config);
     },
     enabled: false,
   });
