@@ -3,11 +3,12 @@ import { useSignUpError } from './useSignUpError';
 import { useSignUpAction } from './useSignUpAction';
 
 export const useSignUp = () => {
-  const { errors, handleSubmit, register } = useSignUpForm();
+  const { touched, errors, handleSubmit, register } = useSignUpForm();
   const { errorMessage, onInvalid, onServerError } = useSignUpError();
   const { onValid } = useSignUpAction({ onServerError });
 
   return {
+    touched,
     errors,
     register,
     errorMessage,

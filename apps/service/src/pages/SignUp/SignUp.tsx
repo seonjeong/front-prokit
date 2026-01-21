@@ -10,7 +10,7 @@ import { ButtonLink } from '@design-system/components/ButtonLink';
 import { useSignUp } from './useSignUp';
 
 function SignUp() {
-  const { errors, register, errorMessage, handleSubmit, onValid, onInvalid } = useSignUp();
+  const { touched, errors, register, errorMessage, handleSubmit, onValid, onInvalid } = useSignUp();
 
   return (
     <div className={styles['signup-box']}>
@@ -22,7 +22,7 @@ function SignUp() {
               중복확인
             </Button>
           }
-          bottom={<Text>{errors.id?.message}</Text>}
+          bottom={<Text>{touched.id && errors.id?.message}</Text>}
         >
           <Input {...register('id')} />
         </FormGroup>
@@ -33,19 +33,19 @@ function SignUp() {
               중복확인
             </Button>
           }
-          bottom={<Text>{errors.nickname?.message}</Text>}
+          bottom={<Text>{touched.nickname && errors.nickname?.message}</Text>}
         >
           <Input {...register('nickname')} />
         </FormGroup>
         <FormGroup
           title={<FormGroup.Title>비밀번호</FormGroup.Title>}
-          bottom={<Text>{errors.id?.message}</Text>}
+          bottom={<Text>{touched.pw && errors.pw?.message}</Text>}
         >
           <Input type="password" {...register('pw')} />
         </FormGroup>
         <FormGroup
           title={<FormGroup.Title>비밀번호 확인</FormGroup.Title>}
-          bottom={<Text>{errors.confirmPW?.message}</Text>}
+          bottom={<Text>{touched.confirmPW && errors.confirmPW?.message}</Text>}
         >
           <Input type="password" {...register('confirmPW')} />
         </FormGroup>
