@@ -1,3 +1,6 @@
+import { useState } from 'react';
+import type { ChangeEvent } from 'react';
+
 import styles from './SignUp.module.scss';
 
 import { FormGroup } from '@design-system/components/FormGroup';
@@ -47,8 +50,16 @@ function SignUp() {
     onServerError,
   });
 
+  const [termCheck, setTermCheck] = useState(false);
+  const handleTermCheckClick = (e: ChangeEvent<HTMLInputElement>) => {
+    setTermCheck(e.target.checked);
+  };
+
   const isValid =
-    Object.values(errors).every((error) => error === null) && emailCheck && nicknameCheck;
+    Object.values(errors).every((error) => error === null) &&
+    emailCheck &&
+    nicknameCheck &&
+    termCheck;
 
   return (
     <div className={styles['signup-box']}>
@@ -96,7 +107,9 @@ function SignUp() {
 
         <FormGroup
           title={
-            <FormGroup.Title right={<Checkbox checked={true} onChange={() => {}} />}>
+            <FormGroup.Title
+              right={<Checkbox checked={termCheck} onChange={handleTermCheckClick} />}
+            >
               이용약관
             </FormGroup.Title>
           }
@@ -106,7 +119,7 @@ function SignUp() {
         {errorMessage}
         <div>
           <ButtonLink>회원이신가요?</ButtonLink>
-          <ButtonLink strong onClick={handleSubmit(onValid, onInvalid)} disabled={!isValid}>
+          <ButtonLink onClick={handleSubmit(onValid, onInvalid)} disabled={!isValid}>
             로그인 바로가기
           </ButtonLink>
         </div>
