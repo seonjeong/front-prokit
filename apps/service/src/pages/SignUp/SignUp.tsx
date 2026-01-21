@@ -1,6 +1,3 @@
-import { useState } from 'react';
-import type { MouseEvent } from 'react';
-
 import styles from './SignUp.module.scss';
 
 import { FormGroup } from '@design-system/components/FormGroup';
@@ -10,10 +7,10 @@ import { Checkbox } from '@design-system/components/Checkbox';
 import { Button } from '@design-system/components/Button';
 import { ButtonLink } from '@design-system/components/ButtonLink';
 
-import { RequestFetchError } from '@/services/core';
 import { getSignUpCheckEmail, getSignUpCheckNickname } from '@/services/api/signUp';
 
 import { useSignUp } from './useSignUp';
+import { useDuplicatedCheck } from './useDuplicatedCheck';
 
 function SignUp() {
   const {
@@ -28,47 +25,27 @@ function SignUp() {
     onInvalid,
   } = useSignUp();
 
-  const [emailCheck, setEmailCheck] = useState(false);
-  const [emailCheckError, setEmailCheckError] = useState('');
-  const handleEmailCheck = async (e: MouseEvent) => {
-    e.preventDefault();
+  const {
+    duplicatedCheck: emailCheck,
+    duplicatedCheckError: emailCheckError,
+    handleDuplicatedCheck: handleEmailCheck,
+  } = useDuplicatedCheck({
+    type: 'email',
+    value: values?.id,
+    api: getSignUpCheckEmail,
+    onServerError,
+  });
 
-    try {
-      const data = await getSignUpCheckEmail({
-        query: { email: values.id },
-      });
-      if (data?.available) {
-        setEmailCheck(true);
-      } else {
-        if (data?.message) setEmailCheckError(data?.message);
-      }
-    } catch (error) {
-      if (error instanceof RequestFetchError) {
-        onServerError(error.data?.error?.message);
-      }
-    }
-  };
-
-  const [nicknameCheck, setNicknameCheck] = useState(false);
-  const [nicknameCheckError, setNicknameCheckError] = useState('');
-  const handleNicknameCheck = async (e: MouseEvent) => {
-    e.preventDefault();
-
-    try {
-      const data = await getSignUpCheckNickname({
-        query: { nickname: values.nickname },
-      });
-      if (data?.available) {
-        setNicknameCheck(true);
-      } else {
-        if (data?.message) setNicknameCheckError(data?.message);
-      }
-    } catch (error) {
-      if (error instanceof RequestFetchError) {
-        onServerError(error.data?.error?.message);
-      }
-    }
-  };
+  const {
+    duplicatedCheck: nicknameCheck,
+    duplicatedCheckError: nicknameCheckError,
+    handleDuplicatedCheck: handleNicknameCheck,
+  } = useDuplicatedCheck({
+    type: 'nickname',
+    value: values?.nickname,
+    api: getSignUpCheckNickname,
+    onServerError,
+  });
 
   const isValid =
     Object.values(errors).every((error) => error === null) && emailCheck && nicknameCheck;
