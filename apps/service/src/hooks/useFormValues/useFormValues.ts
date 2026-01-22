@@ -1,7 +1,14 @@
-import { useState, useEffect } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import type { ChangeEvent, FocusEvent, FormEvent } from 'react';
 
-import type { Options, Return, FormValues, FormTouched, FormErrors } from './useFormValues.types';
+import type {
+  Options,
+  Return,
+  Value,
+  FormValues,
+  FormTouched,
+  FormErrors,
+} from './useFormValues.types';
 
 export const useFormValues = <TFormValues extends FormValues>({
   initialValues,
@@ -69,12 +76,25 @@ export const useFormValues = <TFormValues extends FormValues>({
     };
   };
 
+  const refs = useRef<Record<keyof TFormValues, HTMLInputElement>>(
+    {} as Record<keyof TFormValues, HTMLInputElement>,
+  );
+  const ref = (ref: HTMLInputElement) => {
+    if (!ref) return;
+    if (!ref.id) return;
+    refs.current[ref.id as keyof TFormValues] = ref;
+  };
+  const setFocus = (name: string) => {
+    refs.current[name]?.focus();
+  };
+
   const register = (name: string) => {
     return {
       id: name,
-      value: formValues[name] as string,
+      value: formValues[name] as Value,
       onChange: handleChange,
       onBlur: handleBlur,
+      ref,
     };
   };
 
@@ -88,6 +108,7 @@ export const useFormValues = <TFormValues extends FormValues>({
     values: formValues,
     errors: formErrors,
     touched: formTouched,
+    setFocus,
     register,
     handleSubmit,
   };
