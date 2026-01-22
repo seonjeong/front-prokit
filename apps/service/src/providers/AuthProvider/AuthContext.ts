@@ -3,7 +3,7 @@ import { createContext } from 'react';
 type ContextValue =
   | {
       isAuthenticated: boolean;
-      login: () => void;
+      login: ({ accessToken, refreshToken }: { accessToken: string; refreshToken: string }) => void;
     }
   | undefined;
 

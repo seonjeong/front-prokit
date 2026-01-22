@@ -12,9 +12,13 @@ export const AuthProvider = (props: Props) => {
 
   const [isAuthenticated, setIsAuthenticated] = useState<boolean>(false);
 
-  const login = useCallback(() => {
-    setIsAuthenticated(true);
-  }, []);
+  const login = useCallback(
+    ({ accessToken, refreshToken }: { accessToken: string; refreshToken: string }) => {
+      console.log(accessToken, refreshToken);
+      setIsAuthenticated(true);
+    },
+    [],
+  );
 
   const value = useMemo(() => ({ isAuthenticated, login }), [isAuthenticated, login]);
 
