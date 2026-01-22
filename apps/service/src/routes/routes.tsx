@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react';
 
+import { GuestRoute, ProtectedRoute } from '@/auth';
+
 import { SignUp } from '@/pages/SignUp';
 import { Login } from '@/pages/Login';
 
@@ -15,7 +17,28 @@ function Dummy() {
 }
 
 export const routes: Route[] = [
-  { path: ROUTES.HOME, element: <Dummy /> },
-  { path: ROUTES.SIGN_UP, element: <SignUp /> },
-  { path: ROUTES.LOGIN, element: <Login /> },
+  {
+    path: ROUTES.HOME,
+    element: (
+      <ProtectedRoute>
+        <Dummy />
+      </ProtectedRoute>
+    ),
+  },
+  {
+    path: ROUTES.SIGN_UP,
+    element: (
+      <GuestRoute>
+        <SignUp />
+      </GuestRoute>
+    ),
+  },
+  {
+    path: ROUTES.LOGIN,
+    element: (
+      <GuestRoute>
+        <Login />
+      </GuestRoute>
+    ),
+  },
 ];
