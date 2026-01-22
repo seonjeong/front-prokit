@@ -55,8 +55,8 @@ export const schema = {
     },
     {
       type: 'confirm',
-      validator: (value: string, values: { [key: string]: unknown }) => {
-        return value === values.pw;
+      validator: (value: string, values?: Record<string, unknown>) => {
+        return value === values?.pw;
       },
       message: '비밀번호가 일치하지 않습니다.',
     },
