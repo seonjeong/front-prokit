@@ -3,8 +3,11 @@ import { useSignUpError } from './useSignUpError';
 import { useSignUpAction } from './useSignUpAction';
 
 export const useSignUp = () => {
-  const { values, touched, errors, handleSubmit, register } = useSignUpForm();
-  const { errorMessage, onInvalid, onServerError } = useSignUpError();
+  const { values, touched, errors, setFocus, handleSubmit, register } = useSignUpForm();
+  const { errorMessage, onInvalid, onServerError } = useSignUpError({
+    fieldOrder: ['id', 'nickname', 'pw', 'confirmPW'],
+    setFocus,
+  });
   const { onValid } = useSignUpAction({ onServerError });
 
   return {
