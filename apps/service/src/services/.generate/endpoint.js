@@ -15,7 +15,15 @@ export const signUpEndpoint = {
   getSignUpCheckNickname: '/signup/check-nickname',
 };
 
+// auth
+export const authEndpoint = {
+  postAuthLogin: '/auth/login',
+  postAuthLogout: '/auth/logout',
+  postAuthRefresh: '/auth/refresh',
+};
+
 export const endpoints = {
   health: healthEndPoint,
   signUp: signUpEndpoint,
+  auth: authEndpoint,
 };
