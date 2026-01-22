@@ -29,9 +29,9 @@ function SignUp() {
   } = useSignUp();
 
   const {
-    duplicatedCheck: emailCheck,
-    duplicatedCheckError: emailCheckError,
-    handleDuplicatedCheck: handleEmailCheck,
+    duplicated: emailCheck,
+    duplicatedError: emailCheckError,
+    checkDuplicated: checkDuplicatedEmail,
   } = useDuplicatedCheck({
     type: 'email',
     value: values?.id,
@@ -40,9 +40,9 @@ function SignUp() {
   });
 
   const {
-    duplicatedCheck: nicknameCheck,
-    duplicatedCheckError: nicknameCheckError,
-    handleDuplicatedCheck: handleNicknameCheck,
+    duplicated: nicknameCheck,
+    duplicatedError: nicknameCheckError,
+    checkDuplicated: checkDuplicatedNickname,
   } = useDuplicatedCheck({
     type: 'nickname',
     value: values?.nickname,
@@ -67,7 +67,11 @@ function SignUp() {
         <FormGroup
           title={<FormGroup.Title>아이디</FormGroup.Title>}
           right={
-            <Button variant="secondary" disabled={errors.id !== null} onClick={handleEmailCheck}>
+            <Button
+              variant="secondary"
+              disabled={errors.id !== null}
+              onClick={checkDuplicatedEmail}
+            >
               중복확인
             </Button>
           }
@@ -81,7 +85,7 @@ function SignUp() {
             <Button
               variant="secondary"
               disabled={errors.nickname !== null}
-              onClick={handleNicknameCheck}
+              onClick={checkDuplicatedNickname}
             >
               중복확인
             </Button>
