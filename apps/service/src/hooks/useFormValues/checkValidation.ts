@@ -1,19 +1,23 @@
-import type { FormErrors, Validator } from './useFormValues.types';
+import type { FormValues, FormErrors, Validator } from './useFormValues.types';
 
-export const checkValidationResolver = (schema: { [fieldKey: string]: Validator[] }) => {
-  return <FormValues extends Record<string, unknown>>(formValues: FormValues) => {
+export const checkValidationResolver = <TFormValues extends FormValues>(schema: {
+  [fieldKey in keyof TFormValues]: Validator<TFormValues>[];
+}) => {
+  return (formValues: TFormValues) => {
     const formErrors = (
-      Object.entries(formValues) as Array<[keyof FormValues, FormValues[keyof FormValues]]>
-    ).reduce((acc, [fieldKey, fieldValue]) => {
-      const validators = schema[fieldKey] as Validator[];
+      Object.entries(formValues) as Array<[keyof TFormValues, TFormValues[keyof TFormValues]]>
+    ).reduce((acc, [fieldKey, fieldValue]: [keyof TFormValues, TFormValues[keyof TFormValues]]) => {
+      const validators = schema[fieldKey] as Validator<TFormValues>[];
       if (validators === null) return acc;
 
-      const unvalid = validators.find(({ validator }) => validator(fieldValue) !== true);
+      const unvalid = validators.find(
+        ({ validator }) => validator(fieldValue, formValues) !== true,
+      );
       acc[fieldKey] =
         unvalid === undefined ? null : { type: unvalid.type, message: unvalid.message };
 
       return acc;
-    }, {} as FormErrors<FormValues>);
+    }, {} as FormErrors<TFormValues>);
 
     return formErrors;
   };

@@ -12,9 +12,9 @@ export type FormTouched<TFormValues> = {
   [fieldKey in keyof TFormValues]: boolean;
 };
 
-export type Validator = {
+export type Validator<TFormValues extends FormValues> = {
   type: string;
-  validator: (value: unknown) => false | true;
+  validator: (value: unknown, validators: TFormValues) => false | true;
   message: string;
 };
 
@@ -22,7 +22,7 @@ type Mode = 'onSubmit' | 'onChange';
 
 export type Options<TFormValues extends FormValues> = {
   initialValues: TFormValues;
-  resolver: <TFormValues extends FormValues>(formValues: TFormValues) => FormErrors<TFormValues>;
+  resolver: (formValues: TFormValues) => FormErrors<TFormValues>;
   mode?: Mode;
 };
 
