@@ -26,10 +26,14 @@ export type Options<TFormValues extends FormValues> = {
   mode?: Mode;
 };
 
-export type SetFocus = (name: string) => void;
+export type RefMap<TFormValues extends FormValues> = {
+  [K in keyof TFormValues]?: HTMLInputElement;
+};
 
-export type Register = (name: string) => {
-  id: string;
+export type SetFocus<TFormValues extends FormValues> = (name: keyof TFormValues) => void;
+
+export type Register<TFormValues extends FormValues> = (name: keyof TFormValues) => {
+  id: keyof TFormValues;
   value: Value;
   onChange: (e: ChangeEvent<HTMLInputElement>) => void;
   ref: (ref: HTMLInputElement) => void;
@@ -44,7 +48,7 @@ export type Return<TFormValues extends FormValues> = {
   values: TFormValues;
   errors: FormErrors<TFormValues>;
   touched: FormTouched<TFormValues>;
-  setFocus: SetFocus;
-  register: Register;
+  setFocus: SetFocus<TFormValues>;
+  register: Register<TFormValues>;
   handleSubmit: HandleSubmit<TFormValues>;
 };

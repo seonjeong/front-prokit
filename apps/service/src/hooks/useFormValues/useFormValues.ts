@@ -4,6 +4,7 @@ import type { ChangeEvent, FocusEvent, FormEvent } from 'react';
 import type {
   Options,
   Return,
+  RefMap,
   Value,
   FormValues,
   FormTouched,
@@ -76,19 +77,17 @@ export const useFormValues = <TFormValues extends FormValues>({
     };
   };
 
-  const refs = useRef<Record<keyof TFormValues, HTMLInputElement>>(
-    {} as Record<keyof TFormValues, HTMLInputElement>,
-  );
+  const refs = useRef<RefMap<TFormValues>>({});
   const ref = (ref: HTMLInputElement) => {
     if (!ref) return;
     if (!ref.id) return;
     refs.current[ref.id as keyof TFormValues] = ref;
   };
-  const setFocus = (name: string) => {
+  const setFocus = (name: keyof TFormValues) => {
     refs.current[name]?.focus();
   };
 
-  const register = (name: string) => {
+  const register = (name: keyof TFormValues) => {
     return {
       id: name,
       value: formValues[name] as Value,
