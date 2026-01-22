@@ -3,6 +3,7 @@ import { RequestFetchError } from '@/services/core';
 import { postAuthLogin } from '@/services/api/auth';
 import { useAuthContext } from '@/providers/AuthProvider';
 
+import { toAuthLoginRequest } from './toAuthLoginRequest';
 import type { LoginFormValues } from './useLoginForm';
 
 type Options = { onServerError: (message: string) => void };
@@ -13,10 +14,7 @@ export const useLoginAction = ({ onServerError }: Options) => {
   const onValid = async (values: LoginFormValues) => {
     try {
       const data = await postAuthLogin({
-        data: {
-          email: values.id,
-          password: values.pw,
-        },
+        data: toAuthLoginRequest(values),
       });
       if (!data) return;
 
