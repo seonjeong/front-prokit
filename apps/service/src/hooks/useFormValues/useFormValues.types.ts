@@ -14,7 +14,7 @@ export type FormTouched<TFormValues> = {
 
 export type Validator<TFormValues extends FormValues> = {
   type: string;
-  validator: (value: unknown, validators: TFormValues) => false | true;
+  validator: (value: unknown, values?: TFormValues) => false | true;
   message: string;
 };
 
