@@ -23,3 +23,12 @@
 .ui-input input::placeholder {
   color: #ccd0d6;
 }
+
+// status
+.ui-input.status-success input {
+  border-color: variables.$success;
+}
+
+.ui-input.status-error input {
+  border-color: variables.$error;
+}

@@ -13,6 +13,10 @@ $gray600: #4b5563;
 $gray700: #394252;
 $gray800: #1f2937;
 
+// status
+$success: #22c55e;
+$error: #dc2626;
+
 // $dim
 @mixin dim1 {
   background: rgba(0, 0, 0, 0.5);
