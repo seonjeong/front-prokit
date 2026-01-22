@@ -9,6 +9,8 @@ export type SignUpFormValues = {
   confirmPW: string;
 };
 
+const resolver = checkValidationResolver(schema);
+
 export const useSignUpForm = () => {
   return useFormValues<SignUpFormValues>({
     initialValues: {
@@ -17,7 +19,7 @@ export const useSignUpForm = () => {
       pw: '',
       confirmPW: '',
     },
-    resolver: checkValidationResolver(schema),
+    resolver,
     mode: 'onChange',
   });
 };
