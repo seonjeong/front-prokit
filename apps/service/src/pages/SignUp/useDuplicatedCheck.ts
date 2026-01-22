@@ -18,7 +18,7 @@ export const useDuplicatedCheck = (options: Options) => {
   const { type, value, api, onServerError } = options;
 
   const [duplicated, setDuplicated] = useState<boolean | null>(null);
-  const [duplicatedError, setDuplicatedError] = useState('');
+  const [duplicatedMessage, setDuplicatedMessage] = useState('');
   const checkDuplicated = async (e: MouseEvent) => {
     e.preventDefault();
     if (!value) return;
@@ -32,8 +32,9 @@ export const useDuplicatedCheck = (options: Options) => {
         setDuplicated(true);
       } else {
         setDuplicated(false);
-        if (data?.message) setDuplicatedError(data?.message);
       }
+
+      if (data?.message) setDuplicatedMessage(data?.message);
     } catch (error) {
       if (error instanceof RequestFetchError) {
         onServerError(error.data?.error?.message);
@@ -42,12 +43,12 @@ export const useDuplicatedCheck = (options: Options) => {
   };
   const clearDuplicated = () => {
     setDuplicated(null);
-    setDuplicatedError('');
+    setDuplicatedMessage('');
   };
 
   return {
     duplicated,
-    duplicatedError,
+    duplicatedMessage,
     checkDuplicated,
     clearDuplicated,
   };

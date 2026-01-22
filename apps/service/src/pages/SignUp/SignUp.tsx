@@ -30,7 +30,7 @@ function SignUp() {
 
   const {
     duplicated: emailCheck,
-    duplicatedError: emailCheckError,
+    duplicatedMessage: emailCheckMessage,
     checkDuplicated: checkDuplicatedEmail,
     clearDuplicated: clearDuplicatedEmail,
   } = useDuplicatedCheck({
@@ -42,7 +42,7 @@ function SignUp() {
 
   const {
     duplicated: nicknameCheck,
-    duplicatedError: nicknameCheckError,
+    duplicatedMessage: nicknameCheckMessage,
     checkDuplicated: checkDuplicatedNickname,
     clearDuplicated: clearDuplicatedNickname,
   } = useDuplicatedCheck({
@@ -80,10 +80,22 @@ function SignUp() {
               중복확인
             </Button>
           }
-          bottom={<Text>{touched.id && (emailCheckError || errors.id?.message)}</Text>}
+          bottom={
+            <Text
+              {...(touched.id &&
+                (emailCheck
+                  ? { variant: 'success' }
+                  : (emailCheckMessage || errors.id?.message) && {
+                      variant: 'error',
+                    }))}
+            >
+              {touched.id && (emailCheckMessage || errors.id?.message)}
+            </Text>
+          }
         >
           <Input
             {...registeredId}
+            {...(touched.id && errors.id !== null && { status: 'error' })}
             onChange={(e) => {
               registeredId.onChange(e);
               clearDuplicatedEmail();
@@ -102,11 +114,21 @@ function SignUp() {
             </Button>
           }
           bottom={
-            <Text>{touched.nickname && (nicknameCheckError || errors.nickname?.message)}</Text>
+            <Text
+              {...(touched.nickname &&
+                (nicknameCheck
+                  ? { variant: 'success' }
+                  : (nicknameCheckMessage || errors.nickname?.message) && {
+                      variant: 'error',
+                    }))}
+            >
+              {touched.nickname && (nicknameCheckMessage || errors.nickname?.message)}
+            </Text>
           }
         >
           <Input
             {...registeredNickname}
+            {...(touched.nickname && errors.nickname !== null && { status: 'error' })}
             onChange={(e) => {
               registeredNickname.onChange(e);
               clearDuplicatedNickname();
@@ -115,15 +137,31 @@ function SignUp() {
         </FormGroup>
         <FormGroup
           title={<FormGroup.Title>비밀번호</FormGroup.Title>}
-          bottom={<Text>{touched.pw && errors.pw?.message}</Text>}
+          bottom={
+            <Text {...(touched.pw && errors.pw && { variant: 'error' })}>
+              {touched.pw && errors.pw?.message}
+            </Text>
+          }
         >
-          <Input type="password" {...register('pw')} />
+          <Input
+            type="password"
+            {...register('pw')}
+            {...(touched.pw && errors.pw !== null && { status: 'error' })}
+          />
         </FormGroup>
         <FormGroup
           title={<FormGroup.Title>비밀번호 확인</FormGroup.Title>}
-          bottom={<Text>{touched.confirmPW && errors.confirmPW?.message}</Text>}
+          bottom={
+            <Text {...(touched.confirmPW && errors.confirmPW && { variant: 'error' })}>
+              {touched.confirmPW && errors.confirmPW?.message}
+            </Text>
+          }
         >
-          <Input type="password" {...register('confirmPW')} />
+          <Input
+            type="password"
+            {...(touched.confirmPW && errors.confirmPW !== null && { status: 'error' })}
+            {...register('confirmPW')}
+          />
         </FormGroup>
 
         <FormGroup
