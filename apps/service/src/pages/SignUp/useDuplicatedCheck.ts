@@ -17,7 +17,7 @@ type Options = {
 export const useDuplicatedCheck = (options: Options) => {
   const { type, value, api, onServerError } = options;
 
-  const [duplicated, setDuplicated] = useState(false);
+  const [duplicated, setDuplicated] = useState<boolean | null>(null);
   const [duplicatedError, setDuplicatedError] = useState('');
   const checkDuplicated = async (e: MouseEvent) => {
     e.preventDefault();
@@ -31,6 +31,7 @@ export const useDuplicatedCheck = (options: Options) => {
       if (data?.available) {
         setDuplicated(true);
       } else {
+        setDuplicated(false);
         if (data?.message) setDuplicatedError(data?.message);
       }
     } catch (error) {
@@ -39,9 +40,15 @@ export const useDuplicatedCheck = (options: Options) => {
       }
     }
   };
+  const clearDuplicated = () => {
+    setDuplicated(null);
+    setDuplicatedError('');
+  };
+
   return {
     duplicated,
     duplicatedError,
     checkDuplicated,
+    clearDuplicated,
   };
 };

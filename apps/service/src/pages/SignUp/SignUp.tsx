@@ -32,6 +32,7 @@ function SignUp() {
     duplicated: emailCheck,
     duplicatedError: emailCheckError,
     checkDuplicated: checkDuplicatedEmail,
+    clearDuplicated: clearDuplicatedEmail,
   } = useDuplicatedCheck({
     type: 'email',
     value: values?.id,
@@ -43,6 +44,7 @@ function SignUp() {
     duplicated: nicknameCheck,
     duplicatedError: nicknameCheckError,
     checkDuplicated: checkDuplicatedNickname,
+    clearDuplicated: clearDuplicatedNickname,
   } = useDuplicatedCheck({
     type: 'nickname',
     value: values?.nickname,
@@ -61,6 +63,9 @@ function SignUp() {
     nicknameCheck &&
     termCheck;
 
+  const registeredId = register('id');
+  const registeredNickname = register('nickname');
+
   return (
     <div className={styles['signup-box']}>
       <form>
@@ -77,7 +82,13 @@ function SignUp() {
           }
           bottom={<Text>{touched.id && (emailCheckError || errors.id?.message)}</Text>}
         >
-          <Input {...register('id')} />
+          <Input
+            {...registeredId}
+            onChange={(e) => {
+              registeredId.onChange(e);
+              clearDuplicatedEmail();
+            }}
+          />
         </FormGroup>
         <FormGroup
           title={<FormGroup.Title>닉네임</FormGroup.Title>}
@@ -94,7 +105,13 @@ function SignUp() {
             <Text>{touched.nickname && (nicknameCheckError || errors.nickname?.message)}</Text>
           }
         >
-          <Input {...register('nickname')} />
+          <Input
+            {...registeredNickname}
+            onChange={(e) => {
+              registeredNickname.onChange(e);
+              clearDuplicatedNickname();
+            }}
+          />
         </FormGroup>
         <FormGroup
           title={<FormGroup.Title>비밀번호</FormGroup.Title>}
