@@ -3,6 +3,9 @@ import type { ReactNode } from 'react';
 
 import { authContext } from './AuthContext';
 
+const ACCESS_TOKEN = 'accessToken';
+const REFRESH_TOKEN = 'refreshToken';
+
 export type Props = {
   children: ReactNode;
 };
@@ -10,11 +13,14 @@ export type Props = {
 export const AuthProvider = (props: Props) => {
   const { children } = props;
 
-  const [isAuthenticated, setIsAuthenticated] = useState<boolean>(false);
+  const [isAuthenticated, setIsAuthenticated] = useState<boolean>(() =>
+    Boolean(localStorage.getItem(ACCESS_TOKEN)),
+  );
 
   const login = useCallback(
     ({ accessToken, refreshToken }: { accessToken: string; refreshToken: string }) => {
-      console.log(accessToken, refreshToken);
+      localStorage.setItem(ACCESS_TOKEN, accessToken);
+      localStorage.setItem(REFRESH_TOKEN, refreshToken);
       setIsAuthenticated(true);
     },
     [],
