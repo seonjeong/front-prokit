@@ -12,9 +12,9 @@ export type FormTouched<TFormValues> = {
   [fieldKey in keyof TFormValues]: boolean;
 };
 
-export type Validator<TFormValues extends FormValues> = {
+export type Validator<TValue, TFormValues extends FormValues> = {
   type: string;
-  validator: (value: unknown, values?: TFormValues) => false | true;
+  validator: (value: TValue, values?: TFormValues) => false | true;
   message: string;
 };
 
