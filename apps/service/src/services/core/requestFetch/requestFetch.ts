@@ -125,6 +125,7 @@ export const create = () => {
         });
         return retryRes.data;
       }
+      throw error;
     }
   };
 };
