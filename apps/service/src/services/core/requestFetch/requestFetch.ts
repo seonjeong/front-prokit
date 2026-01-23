@@ -66,6 +66,16 @@ export const create = () => {
     url: string,
     config?: Configs<TReq>,
   ): Promise<TData | void> => {
+    const accessToken = localStorage.getItem('accessToken');
+    if (accessToken) {
+      config = {
+        ...config,
+        headers: {
+          ...(config?.headers || {}),
+          Authorization: `Bearer ${accessToken}`,
+        },
+      };
+    }
     const res = await requestFetch<TReq, TData>(url, config);
     if (res.data) return res.data;
   };
