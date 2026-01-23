@@ -2,6 +2,8 @@ import { RequestFetchError } from './RequestFetchError';
 
 import type { Configs, RequestFetchRequest, RequestFetchResponse } from './requestFetch.types';
 
+import { postAuthRefresh } from '@/services/api/auth';
+
 const requestFetch = async <TReq extends RequestFetchRequest, TData = unknown>(
   url: string,
   config?: Configs<TReq>,
@@ -66,17 +68,39 @@ export const create = () => {
     url: string,
     config?: Configs<TReq>,
   ): Promise<TData | void> => {
-    const accessToken = localStorage.getItem('accessToken');
-    if (accessToken) {
-      config = {
-        ...config,
-        headers: {
-          ...(config?.headers || {}),
-          Authorization: `Bearer ${accessToken}`,
-        },
-      };
+    try {
+      const accessToken = localStorage.getItem('accessToken');
+      if (accessToken) {
+        config = {
+          ...config,
+          headers: {
+            ...(config?.headers || {}),
+            Authorization: `Bearer ${accessToken}`,
+          },
+        };
+      }
+      const res = await requestFetch<TReq, TData>(url, config);
+      if (res.data) return res.data;
+    } catch (error) {
+      if (error instanceof RequestFetchError && error.status === 401) {
+        const refreshToken = localStorage.getItem('refreshToken');
+        if (!refreshToken) throw error;
+        const res = await postAuthRefresh({
+          data: { refreshToken },
+        });
+        if (!res) return;
+
+        const accessToken = res.accessToken;
+        localStorage.setItem('accessToken', accessToken);
+        const retryRes = await requestFetch<TReq, TData>(url, {
+          ...config,
+          headers: {
+            ...(config?.headers || {}),
+            Authorizaton: `Bearer ${accessToken}`,
+          },
+        });
+        return retryRes.data;
+      }
     }
-    const res = await requestFetch<TReq, TData>(url, config);
-    if (res.data) return res.data;
   };
 };
