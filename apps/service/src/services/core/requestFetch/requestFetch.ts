@@ -4,6 +4,27 @@ import type { Configs, RequestFetchRequest, RequestFetchResponse } from './reque
 
 import { postAuthRefresh } from '@/services/api/auth';
 
+let requestPromise: Promise<string | void> | null = null;
+
+const refershService = async () => {
+  if (requestPromise) return requestPromise;
+  requestPromise = (async () => {
+    const refreshToken = localStorage.getItem('refreshToken');
+    if (!refreshToken) return;
+    const res = await postAuthRefresh({
+      data: { refreshToken },
+    });
+    if (!res) return;
+
+    const accessToken = res.accessToken;
+    localStorage.setItem('accessToken', accessToken);
+
+    return accessToken;
+  })();
+
+  return requestPromise;
+};
+
 const requestFetch = async <TReq extends RequestFetchRequest, TData = unknown>(
   url: string,
   config?: Configs<TReq>,
@@ -83,15 +104,12 @@ export const create = () => {
       if (res.data) return res.data;
     } catch (error) {
       if (error instanceof RequestFetchError && error.status === 401) {
-        const refreshToken = localStorage.getItem('refreshToken');
-        if (!refreshToken) throw error;
-        const res = await postAuthRefresh({
-          data: { refreshToken },
-        });
-        if (!res) return;
+        const accessToken = await refershService();
+        if (!accessToken) {
+          window.location.href = '/login';
+          return Promise.reject(error);
+        }
 
-        const accessToken = res.accessToken;
-        localStorage.setItem('accessToken', accessToken);
         const retryRes = await requestFetch<TReq, TData>(url, {
           ...config,
           headers: {
