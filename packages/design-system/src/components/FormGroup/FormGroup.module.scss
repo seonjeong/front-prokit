@@ -1,0 +1,42 @@
+@use '../../styles/variables.scss' as variables;
+
+.ui-form-group {
+  position: relative;
+}
+
+.ui-form-group .title {
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 8px;
+
+  @include variables.bodySmall;
+  @include variables.fontMedium;
+  color: variables.$gray500;
+}
+
+.ui-form-group .box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.ui-form-group .box .content {
+  flex: 1;
+}
+
+.ui-form-group .box .content :global(.ui-input) input {
+  width: 100%;
+}
+
+.ui-form-group .box .right {
+}
+
+.ui-form-group .bottom {
+  padding-top: 8px;
+  @include variables.caption;
+  @include variables.fontMedium;
+}
+
+.ui-form-group + .ui-form-group {
+  margin-top: 16px;
+}

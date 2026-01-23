@@ -1,0 +1,49 @@
+@use '../../styles/variables.scss' as variables;
+
+.ui-checkbox {
+  display: inline-flex;
+  vertical-align: middle;
+}
+
+.root {
+}
+
+.ui-checkbox input {
+}
+
+// default
+.ui-checkbox input {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  -webkit-appearance: none; /* Chrome, Safari, Opera 대응 */
+  appearance: none; /* 표준 속성 */
+  border: none;
+  background: transparent url('./imgs/checkbox-checked-off.svg') 0 0 no-repeat;
+
+  color: #4c79ff4d;
+
+  cursor: pointer;
+}
+
+.ui-checkbox input:checked {
+  color: variables.$primary;
+  background: transparent url('./imgs/checkbox-checked-on.svg') 0 0 no-repeat;
+}
+
+.ui-checkbox label {
+  padding-top: 2px;
+  display: inline-block;
+  @include variables.bodySmall;
+  @include variables.fontMedium;
+  color: variables.$primary;
+  cursor: pointer;
+}
+
+.ui-checkbox input + label {
+  margin-left: 2px;
+}
+.ui-checkbox label + input {
+  margin-left: 2px;
+}

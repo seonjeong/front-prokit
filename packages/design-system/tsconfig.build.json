@@ -1,0 +1,21 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "jsx": "react-jsx",
+    "moduleResolution": "bundler",
+    "module": "esnext",
+    "target": "es2020",
+    "types": ["vite/client"],
+    "verbatimModuleSyntax": true,
+    "allowSyntheticDefaultImports": true,
+    "declaration": true,
+    "declarationDir": "dist",
+    "paths": {
+      "@design-system": ["src"],
+      "@design-system/*": ["src/components/*"],
+      "@design-system/utils/*": ["src/utils/*"]
+    }
+  },
+  "include": ["src", ".storybook"]
+}

@@ -1,0 +1,25 @@
+@use '../../styles/variables.scss' as variables;
+
+.ui-input {
+}
+
+.root {
+}
+
+.ui-input input {
+  display: inline-block;
+  height: 44px;
+  border-radius: 4px;
+  padding: 12px 16px;
+
+  @include variables.body;
+  @include variables.fontMedium;
+  border: 1px solid #f9fafb;
+  background: #f9fafb;
+
+  box-sizing: border-box;
+}
+
+.ui-input input::placeholder {
+  color: #ccd0d6;
+}

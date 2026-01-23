@@ -1,0 +1,12 @@
+{
+  "extends": "../../apps/service/tsconfig.app.json",
+  "compilerOptions": {
+    "composite": true,
+    "baseUrl": ".",
+    "jsx": "react-jsx",
+    "paths": {
+      "@design-system/*": ["src/*"]
+    }
+  },
+  "include": ["src", ".generate"]
+}
