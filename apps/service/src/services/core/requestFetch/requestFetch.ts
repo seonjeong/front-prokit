@@ -4,22 +4,28 @@ import type { Configs, RequestFetchRequest, RequestFetchResponse } from './reque
 
 import { postAuthRefresh } from '@/services/api/auth';
 
-let requestPromise: Promise<string | void> | null = null;
+let requestPromise: Promise<string | null | void> | null = null;
 
 const refershService = async () => {
   if (requestPromise) return requestPromise;
   requestPromise = (async () => {
-    const refreshToken = localStorage.getItem('refreshToken');
-    if (!refreshToken) return;
-    const res = await postAuthRefresh({
-      data: { refreshToken },
-    });
-    if (!res) return;
+    try {
+      const refreshToken = localStorage.getItem('refreshToken');
+      if (!refreshToken) return;
+      const res = await postAuthRefresh({
+        data: { refreshToken },
+      });
+      if (!res) return;
 
-    const accessToken = res.accessToken;
-    localStorage.setItem('accessToken', accessToken);
+      const accessToken = res.accessToken;
+      localStorage.setItem('accessToken', accessToken);
 
-    return accessToken;
+      return accessToken;
+    } catch {
+      return null;
+    } finally {
+      requestPromise = null;
+    }
   })();
 
   return requestPromise;
