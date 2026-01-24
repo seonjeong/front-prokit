@@ -1,0 +1,95 @@
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+//// PostAuthLogin ////////////////////
+
+export interface PostAuthLoginParams {
+  [key: string]: unknown;
+}
+export interface PostAuthLoginQuery {
+  [key: string]: unknown;
+}
+export interface PostAuthLoginBody {
+  [key: string]: unknown;
+  email: string;
+  password: string;
+}
+export interface PostAuthLoginRequestDto {
+  params?: PostAuthLoginParams;
+  query?: PostAuthLoginQuery;
+  body?: PostAuthLoginBody;
+}
+
+export interface PostAuthLoginResponseDto {
+  success: boolean;
+  message: string;
+  accessToken: string;
+  refreshToken: string;
+  // 첫 로그인 여부 (true: 최초 로그인, false: 재로그인)
+  isFirstLogin: boolean;
+  // 중복 로그인 여부 (true: 다른 기기에서 로그아웃됨, false: 일반 로그인)
+  isDuplicateLogin: boolean;
+}
+
+export interface PostAuthLoginModel {}
+
+//// PostAuthLogin -- /////////////////
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+//// PostAuthLogout ////////////////////
+
+export interface PostAuthLogoutParams {
+  [key: string]: unknown;
+}
+export interface PostAuthLogoutQuery {
+  [key: string]: unknown;
+}
+export interface PostAuthLogoutBody {
+  [key: string]: unknown;
+}
+export interface PostAuthLogoutRequestDto {
+  params?: PostAuthLogoutParams;
+  query?: PostAuthLogoutQuery;
+  body?: PostAuthLogoutBody;
+}
+
+export interface PostAuthLogoutResponseDto {
+  success: boolean;
+  message: string;
+}
+
+export interface PostAuthLogoutModel {}
+
+//// PostAuthLogout -- /////////////////
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+//// PostAuthRefresh ////////////////////
+
+export interface PostAuthRefreshParams {
+  [key: string]: unknown;
+}
+export interface PostAuthRefreshQuery {
+  [key: string]: unknown;
+}
+export interface PostAuthRefreshBody {
+  [key: string]: unknown;
+  refreshToken: string;
+}
+export interface PostAuthRefreshRequestDto {
+  params?: PostAuthRefreshParams;
+  query?: PostAuthRefreshQuery;
+  body?: PostAuthRefreshBody;
+}
+
+export interface PostAuthRefreshResponseDto {
+  success: boolean;
+  accessToken: string;
+}
+
+export interface PostAuthRefreshModel {}
+
+//// PostAuthRefresh -- /////////////////

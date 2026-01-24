@@ -8,9 +8,11 @@ import type { Props, AS } from './Input.types';
 const classnameDefault = 'ui-input';
 
 function Input<T extends React.ElementType = AS>(props: Props<T>) {
-  const { as = 'input', className, ...restProps } = props;
+  const { as = 'input', className, status, ...restProps } = props;
 
-  const modifiers = {};
+  const modifiers = {
+    status: status && styles[`status-${status}`],
+  };
 
   const classname = createClassName({
     styles,

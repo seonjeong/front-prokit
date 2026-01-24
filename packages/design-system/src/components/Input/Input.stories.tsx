@@ -29,3 +29,17 @@ export const InputWithPlaceholder: Story = {
     placeholder: 'Input',
   },
 };
+
+export const InputWithSuccess: Story = {
+  args: {
+    value: 'Input',
+    status: 'success',
+  },
+};
+
+export const InputWithError: Story = {
+  args: {
+    value: 'Input',
+    status: 'error',
+  },
+};

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { ChangeEvent, FormEvent } from 'react';
+import type { ChangeEvent } from 'react';
 
 import styles from './SignUp.module.scss';
 
@@ -10,86 +10,61 @@ import { Checkbox } from '@design-system/components/Checkbox';
 import { Button } from '@design-system/components/Button';
 import { ButtonLink } from '@design-system/components/ButtonLink';
 
-type SignUpFormValues = { id: string; nickname: string; pw: string; confirmPW: string };
+import { getSignUpCheckEmail, getSignUpCheckNickname } from '@/services/api/signUp';
 
-type SignUpFormErrors = {
-  id: { type: string; message: string } | null;
-  nickname: { type: string; message: string } | null;
-  pw: { type: string; message: string } | null;
-  confirmPW: { type: string; message: string } | null;
-};
+import { useSignUp } from './useSignUp';
+import { useDuplicatedCheck } from './useDuplicatedCheck';
 
 function SignUp() {
-  const [formValues, setFormValues] = useState<SignUpFormValues>({
-    id: '',
-    nickname: '',
-    pw: '',
-    confirmPW: '',
+  const {
+    values,
+    touched,
+    errors,
+    register,
+    errorMessage,
+    onServerError,
+    handleSubmit,
+    onValid,
+    onInvalid,
+  } = useSignUp();
+
+  const {
+    duplicated: emailCheck,
+    duplicatedMessage: emailCheckMessage,
+    checkDuplicated: checkDuplicatedEmail,
+    clearDuplicated: clearDuplicatedEmail,
+  } = useDuplicatedCheck({
+    type: 'email',
+    value: values?.id,
+    api: getSignUpCheckEmail,
+    onServerError,
   });
-  const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
-    setFormValues((prev) => {
-      return {
-        ...prev,
-        [e.target.id]: e.target.value,
-      };
-    });
-  };
 
-  const [formErrors, setFormErrors] = useState<SignUpFormErrors>({
-    id: null,
-    nickname: null,
-    pw: null,
-    confirmPW: null,
+  const {
+    duplicated: nicknameCheck,
+    duplicatedMessage: nicknameCheckMessage,
+    checkDuplicated: checkDuplicatedNickname,
+    clearDuplicated: clearDuplicatedNickname,
+  } = useDuplicatedCheck({
+    type: 'nickname',
+    value: values?.nickname,
+    api: getSignUpCheckNickname,
+    onServerError,
   });
-  const checkValidation = () => {
-    const formErrors: SignUpFormErrors = {
-      id: null,
-      nickname: null,
-      pw: null,
-      confirmPW: null,
-    };
 
-    if (!formValues.id) {
-      formErrors.id = {
-        type: 'required',
-        message: '아이디를 입력해주세요.',
-      };
-    }
-
-    if (!formValues.nickname) {
-      formErrors.nickname = {
-        type: 'required',
-        message: '닉네임을 입력해주세요.',
-      };
-    }
-
-    if (!formValues.pw) {
-      formErrors.pw = {
-        type: 'required',
-        message: '비밀번호를 입력해주세요.',
-      };
-    }
-
-    if (!formValues.confirmPW) {
-      formErrors.confirmPW = {
-        type: 'required',
-        message: '비밀번호 확인을 입력해주세요.',
-      };
-    }
-
-    return formErrors;
+  const [termCheck, setTermCheck] = useState(false);
+  const handleTermCheckClick = (e: ChangeEvent<HTMLInputElement>) => {
+    setTermCheck(e.target.checked);
   };
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
+  const isValid =
+    Object.values(errors).every((error) => error === null) &&
+    emailCheck &&
+    nicknameCheck &&
+    termCheck;
 
-    const formErrors = checkValidation();
-    setFormErrors(formErrors);
-
-    console.log(formValues);
-  };
-
-  const { id, nickname, pw, confirmPW } = formValues;
+  const registeredId = register('id');
+  const registeredNickname = register('nickname');
 
   return (
     <div className={styles['signup-box']}>
@@ -97,50 +72,113 @@ function SignUp() {
         <FormGroup
           title={<FormGroup.Title>아이디</FormGroup.Title>}
           right={
-            <Button variant="secondary" disabled={true}>
+            <Button
+              variant="secondary"
+              disabled={errors.id !== null}
+              onClick={checkDuplicatedEmail}
+            >
               중복확인
             </Button>
           }
-          bottom={<Text>{formErrors.id?.message}</Text>}
+          bottom={
+            <Text
+              {...(touched.id &&
+                (emailCheck
+                  ? { variant: 'success' }
+                  : (emailCheckMessage || errors.id?.message) && {
+                      variant: 'error',
+                    }))}
+            >
+              {touched.id && (emailCheckMessage || errors.id?.message)}
+            </Text>
+          }
         >
-          <Input id="id" value={id} onChange={handleChange} />
+          <Input
+            {...registeredId}
+            {...(touched.id && errors.id !== null && { status: 'error' })}
+            onChange={(e) => {
+              registeredId.onChange(e);
+              clearDuplicatedEmail();
+            }}
+          />
         </FormGroup>
         <FormGroup
           title={<FormGroup.Title>닉네임</FormGroup.Title>}
           right={
-            <Button variant="secondary" disabled={true}>
+            <Button
+              variant="secondary"
+              disabled={errors.nickname !== null}
+              onClick={checkDuplicatedNickname}
+            >
               중복확인
             </Button>
           }
-          bottom={<Text>{formErrors.nickname?.message}</Text>}
+          bottom={
+            <Text
+              {...(touched.nickname &&
+                (nicknameCheck
+                  ? { variant: 'success' }
+                  : (nicknameCheckMessage || errors.nickname?.message) && {
+                      variant: 'error',
+                    }))}
+            >
+              {touched.nickname && (nicknameCheckMessage || errors.nickname?.message)}
+            </Text>
+          }
         >
-          <Input id="nickname" value={nickname} onChange={handleChange} />
+          <Input
+            {...registeredNickname}
+            {...(touched.nickname && errors.nickname !== null && { status: 'error' })}
+            onChange={(e) => {
+              registeredNickname.onChange(e);
+              clearDuplicatedNickname();
+            }}
+          />
         </FormGroup>
         <FormGroup
           title={<FormGroup.Title>비밀번호</FormGroup.Title>}
-          bottom={<Text>{formErrors.id?.message}</Text>}
+          bottom={
+            <Text {...(touched.pw && errors.pw && { variant: 'error' })}>
+              {touched.pw && errors.pw?.message}
+            </Text>
+          }
         >
-          <Input type="password" id="pw" value={pw} onChange={handleChange} />
+          <Input
+            type="password"
+            {...register('pw')}
+            {...(touched.pw && errors.pw !== null && { status: 'error' })}
+          />
         </FormGroup>
         <FormGroup
           title={<FormGroup.Title>비밀번호 확인</FormGroup.Title>}
-          bottom={<Text>{formErrors.confirmPW?.message}</Text>}
+          bottom={
+            <Text {...(touched.confirmPW && errors.confirmPW && { variant: 'error' })}>
+              {touched.confirmPW && errors.confirmPW?.message}
+            </Text>
+          }
         >
-          <Input type="password" id="confirmPW" value={confirmPW} onChange={handleChange} />
+          <Input
+            type="password"
+            {...(touched.confirmPW && errors.confirmPW !== null && { status: 'error' })}
+            {...register('confirmPW')}
+          />
         </FormGroup>
 
         <FormGroup
           title={
-            <FormGroup.Title right={<Checkbox checked={true} onChange={() => {}} />}>
+            <FormGroup.Title
+              right={<Checkbox checked={termCheck} onChange={handleTermCheckClick} />}
+            >
               이용약관
             </FormGroup.Title>
           }
         ></FormGroup>
 
         <hr />
+        {errorMessage}
         <div>
           <ButtonLink>회원이신가요?</ButtonLink>
-          <ButtonLink strong onClick={handleSubmit}>
+          <ButtonLink onClick={handleSubmit(onValid, onInvalid)} disabled={!isValid}>
             로그인 바로가기
           </ButtonLink>
         </div>

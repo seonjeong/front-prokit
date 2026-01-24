@@ -12,6 +12,8 @@ const apiUrl = ENV.API_URL;
 export const methodA = async <TReq extends RequestFetchRequest = ApiTypes.ExampleRequestDto>(
   config?: TReq,
 ): Promise<ApiTypes.ExampleResponseDto | void> => {
-  const data = await instance<TReq, ApiTypes.ExampleResponseDto>(apiUrl + endpoint.methodA, config);
+  const data = await instance<TReq, ApiTypes.ExampleResponseDto>(apiUrl + endpoint.methodA, {
+    ...config,
+  });
   return data;
 };

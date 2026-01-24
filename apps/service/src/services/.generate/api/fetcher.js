@@ -15,7 +15,9 @@ ${Object.entries(endpoint)
 export const ${key} = async <TReq extends RequestFetchRequest = ApiTypes.${upperKey}RequestDto>(
   config?: TReq,
 ): Promise<ApiTypes.${upperKey}ResponseDto | void> => {
-  const data = await instance<TReq, ApiTypes.${upperKey}ResponseDto>(apiUrl + endpoint.${key}, config);
+  const data = await instance<TReq, ApiTypes.${upperKey}ResponseDto>(apiUrl + endpoint.${key}, {
+    ...config,
+  });
   return data;
 }; 
 `;

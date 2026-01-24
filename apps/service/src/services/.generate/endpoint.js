@@ -8,6 +8,22 @@ export const healthEndPoint = {
   getHealth2: '/health2',
 };
 
+// signUp
+export const signUpEndpoint = {
+  postSignUp: '/signup',
+  getSignUpCheckEmail: '/signup/check-email',
+  getSignUpCheckNickname: '/signup/check-nickname',
+};
+
+// auth
+export const authEndpoint = {
+  postAuthLogin: '/auth/login',
+  postAuthLogout: '/auth/logout',
+  postAuthRefresh: '/auth/refresh',
+};
+
 export const endpoints = {
   health: healthEndPoint,
+  signUp: signUpEndpoint,
+  auth: authEndpoint,
 };
