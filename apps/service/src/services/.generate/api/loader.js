@@ -17,7 +17,7 @@ export const use${upperKey} = (
   const loadData = useLoadData<ApiTypes.${upperKey}ResponseDto>({
     queryKey: [endpoint.${key}],
     queryFn: async () => {
-      return await ${key}<ApiTypes.${upperKey}ResponseDto>(config);
+      return await ${key}<ApiTypes.${upperKey}RequestDto>(config);
     },
     enabled: false,
   });
