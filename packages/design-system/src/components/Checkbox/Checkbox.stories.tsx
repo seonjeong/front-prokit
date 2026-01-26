@@ -42,3 +42,49 @@ export const CheckboxLabelLeft: Story = {
     labelPosition: 'left',
   },
 };
+
+// size
+export const CheckboxSizeSmall: Story = {
+  args: {
+    id: 'CheckboxSizeSmall',
+    size: 'small',
+  },
+};
+
+export const CheckboxSizeSmallChecked: Story = {
+  args: {
+    id: 'CheckboxSizeSmall',
+    size: 'small',
+    checked: true,
+  },
+};
+
+// variant
+export const CheckboxVariantReverse: Story = {
+  args: {
+    id: 'CheckboxVariantReverse',
+    variant: 'reverse',
+  },
+  render: (props) => {
+    return (
+      <div style={{ background: 'pink' }}>
+        <Checkbox {...props} />
+      </div>
+    );
+  },
+};
+
+export const CheckboxVariantReverseChecked: Story = {
+  args: {
+    id: 'CheckboxVariantReverseChecked',
+    variant: 'reverse',
+    checked: true,
+  },
+  render: (props) => {
+    return (
+      <div style={{ background: 'pink' }}>
+        <Checkbox {...props} />
+      </div>
+    );
+  },
+};

@@ -13,9 +13,9 @@
 
 // default
 .ui-checkbox input {
-  display: inline-block;
-  width: 18px;
-  height: 18px;
+  display: inline-flex;
+  width: 36px;
+  height: 36px;
   margin: 0;
   -webkit-appearance: none; /* Chrome, Safari, Opera 대응 */
   appearance: none; /* 표준 속성 */
@@ -39,6 +39,7 @@
   @include variables.fontMedium;
   color: variables.$primary;
   cursor: pointer;
+  align-self: center;
 }
 
 .ui-checkbox input + label {
@@ -46,4 +47,28 @@
 }
 .ui-checkbox label + input {
   margin-left: 2px;
+}
+
+// size
+// size - small
+.ui-checkbox.size-small input {
+  width: 18px;
+  height: 18px;
+  background: transparent url('./imgs/checkbox-checked-off.svg') 0 0 no-repeat;
+  background-size: 18px;
+}
+
+.ui-checkbox.size-small input:checked {
+  background: transparent url('./imgs/checkbox-checked-on.svg') 0 0 no-repeat;
+  background-size: 18px;
+}
+
+// variant
+// variant - reverse
+.ui-checkbox.variant-reverse input {
+  background: transparent url('./imgs/checkbox-checked-reverse-off.svg') 0 0 no-repeat;
+}
+
+.ui-checkbox.variant-reverse input:checked {
+  background: transparent url('./imgs/checkbox-checked-reverse-on.svg') 0 0 no-repeat;
 }
