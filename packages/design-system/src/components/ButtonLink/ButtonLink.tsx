@@ -8,12 +8,21 @@ import type { Props, AS } from './ButtonLink.types';
 const classnameDefault = 'ui-button-link';
 
 function ButtonLink<T extends React.ElementType = AS>(props: Props<T>) {
-  const { as = 'button', className, shape = 'default', variant, strong, ...restProps } = props;
+  const {
+    as = 'button',
+    className,
+    shape = 'default',
+    variant,
+    strong,
+    size,
+    ...restProps
+  } = props;
 
   const modifiers = {
     shape: shape && styles[`shape-${shape}`],
     variant: variant && styles[`variant-${variant}`],
     strong: strong && styles.strong,
+    size: size && styles[`size-${size}`],
   };
 
   const classname = createClassName({
