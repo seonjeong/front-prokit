@@ -6,7 +6,7 @@ type Options = {
   styles: Record<string, string>;
   baseName: string;
   modifiers?: Modifiers;
-  className?: string;
+  className?: string | undefined;
 };
 
 export const createClassName = ({ styles, baseName, modifiers, className }: Options) => {
