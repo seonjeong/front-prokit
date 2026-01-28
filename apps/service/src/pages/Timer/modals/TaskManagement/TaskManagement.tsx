@@ -18,13 +18,19 @@ export function TaskManagement() {
     setGoal(e.target.value);
   };
 
+  const isGoalValid = goal.length && goal.length <= 30;
+
   const [task, setTask] = useState('');
   const handleTaskChange = (e: ChangeEvent<HTMLInputElement>) => {
     e.preventDefault();
     setTask(e.target.value);
   };
+  const isTaskValid = task.length && task.length <= 30;
 
   const [tasks] = useState<{ content: string }[]>([]);
+  const isTasksValid = tasks.length >= 1;
+
+  const isValid = isGoalValid && isTasksValid;
 
   return (
     <div className={styles[`task-management`]}>
@@ -40,7 +46,7 @@ export function TaskManagement() {
         <InputField>
           <Input shape="default" size="large" value={task} onChange={handleTaskChange} />
           <InputField.Adorment position="end">
-            <ButtonLink variant="primary" strong>
+            <ButtonLink variant="primary" strong disabled={!isTaskValid}>
               추가
             </ButtonLink>
           </InputField.Adorment>
@@ -66,7 +72,9 @@ export function TaskManagement() {
       </ListItem>
       <hr />
       <Button variant="secondary">취소 </Button>
-      <Button variant="primary">타이머 시작하기</Button>
+      <Button variant="primary" disabled={!isValid}>
+        타이머 시작하기
+      </Button>
     </div>
   );
 }
