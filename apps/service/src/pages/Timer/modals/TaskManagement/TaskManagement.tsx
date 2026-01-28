@@ -27,7 +27,11 @@ export function TaskManagement() {
   };
   const isTaskValid = task.length && task.length <= 30;
 
-  const [tasks] = useState<{ content: string }[]>([]);
+  const [tasks, setTasks] = useState<{ content: string }[]>([]);
+  const handleAddTaskClick = (e: MouseEvent) => {
+    e.preventDefault();
+    setTasks((tasks) => [...tasks, { content: task }]);
+  };
   const isTasksValid = tasks.length >= 1;
 
   const isValid = isGoalValid && isTasksValid;
@@ -46,7 +50,12 @@ export function TaskManagement() {
         <InputField>
           <Input shape="default" size="large" value={task} onChange={handleTaskChange} />
           <InputField.Adorment position="end">
-            <ButtonLink variant="primary" strong disabled={!isTaskValid}>
+            <ButtonLink
+              variant="primary"
+              strong
+              disabled={!isTaskValid}
+              onClick={handleAddTaskClick}
+            >
               추가
             </ButtonLink>
           </InputField.Adorment>
