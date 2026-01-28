@@ -32,6 +32,9 @@ export function TaskManagement() {
     e.preventDefault();
     setTasks((tasks) => [...tasks, { content: task }]);
   };
+  const handleDeleteTaskClick = (index: number) => {
+    setTasks((tasks) => tasks.filter((_, taskIndex) => taskIndex !== index));
+  };
   const isTasksValid = tasks.length >= 1;
 
   const isValid = isGoalValid && isTasksValid;
@@ -63,14 +66,20 @@ export function TaskManagement() {
       </FormGroup>
 
       <ListItem>
-        {tasks.map((task) => {
+        {tasks.map((task, index) => {
           return (
             <ListItem.Item
               variant="primary"
               right={
                 <>
                   <IconButton icon="edit" reverse />
-                  <IconButton icon="trash" reverse />
+                  <IconButton
+                    icon="trash"
+                    reverse
+                    onClick={() => {
+                      handleDeleteTaskClick(index);
+                    }}
+                  />
                 </>
               }
             >
