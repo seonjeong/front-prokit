@@ -28,12 +28,19 @@ export function TaskManagement() {
   const isTaskValid = task.length && task.length <= 30;
 
   const [tasks, setTasks] = useState<{ content: string }[]>([]);
-  const handleAddTaskClick = (e: MouseEvent) => {
-    e.preventDefault();
+  const addTask = () => {
     setTasks((tasks) => [...tasks, { content: task }]);
   };
-  const handleDeleteTaskClick = (index: number) => {
+  const deleteTask = (index: number) => {
     setTasks((tasks) => tasks.filter((_, taskIndex) => taskIndex !== index));
+  };
+
+  const handleAddTaskClick = (e: MouseEvent) => {
+    e.preventDefault();
+    addTask();
+  };
+  const handleDeleteTaskClick = (index: number) => {
+    deleteTask(index);
   };
   const isTasksValid = tasks.length >= 1;
 
