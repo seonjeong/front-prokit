@@ -34,6 +34,11 @@ export function TaskManagement() {
   const deleteTask = (index: number) => {
     setTasks((tasks) => tasks.filter((_, taskIndex) => taskIndex !== index));
   };
+  const updateTask = () => {
+    if (editedTask === null) return;
+    const { index, content } = editedTask;
+    setTasks((tasks) => tasks.map((task, taskIndex) => (taskIndex === index ? { content } : task)));
+  };
 
   const handleAddTaskClick = (e: MouseEvent) => {
     e.preventDefault();
@@ -43,6 +48,24 @@ export function TaskManagement() {
     deleteTask(index);
   };
   const isTasksValid = tasks.length >= 1;
+
+  const [editedTask, setEditedTask] = useState<{ index: number; content: string } | null>(null);
+  const handleEditTaskClick = (index: number) => {
+    const editedTask = tasks.find((_, taskIndex) => taskIndex === index);
+    if (!editedTask) return;
+
+    setEditedTask({
+      index,
+      content: editedTask.content,
+    });
+  };
+  const handleEditTaskChange = (e: ChangeEvent<HTMLInputElement>) => {
+    setEditedTask((editedTask) => editedTask && { ...editedTask, content: e.target.value });
+  };
+  const handleConfirmTaskClick = () => {
+    setEditedTask(null);
+    updateTask();
+  };
 
   const isValid = isGoalValid && isTasksValid;
 
@@ -74,12 +97,18 @@ export function TaskManagement() {
 
       <ListItem>
         {tasks.map((task, index) => {
-          return (
+          return editedTask === null || editedTask.index !== index ? (
             <ListItem.Item
               variant="primary"
               right={
                 <>
-                  <IconButton icon="edit" reverse />
+                  <IconButton
+                    icon="edit"
+                    reverse
+                    onClick={() => {
+                      handleEditTaskClick(index);
+                    }}
+                  />
                   <IconButton
                     icon="trash"
                     reverse
@@ -91,6 +120,22 @@ export function TaskManagement() {
               }
             >
               {task.content}
+            </ListItem.Item>
+          ) : (
+            <ListItem.Item
+              variant="primary"
+              right={
+                <>
+                  <IconButton icon="check" reverse onClick={handleConfirmTaskClick} />
+                </>
+              }
+            >
+              <Input
+                shape="normal"
+                variant="reverse"
+                value={editedTask.content}
+                onChange={handleEditTaskChange}
+              />
             </ListItem.Item>
           );
         })}
