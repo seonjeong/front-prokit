@@ -51,12 +51,12 @@ export function TaskManagement() {
 
   const [editedTask, setEditedTask] = useState<{ index: number; content: string } | null>(null);
   const handleEditTaskClick = (index: number) => {
-    const editedTask = tasks.find((_, taskIndex) => taskIndex === index);
-    if (!editedTask) return;
+    const task = tasks.find((_, taskIndex) => taskIndex === index);
+    if (!task) return;
 
     setEditedTask({
       index,
-      content: editedTask.content,
+      content: task.content,
     });
   };
   const handleEditTaskChange = (e: ChangeEvent<HTMLInputElement>) => {
