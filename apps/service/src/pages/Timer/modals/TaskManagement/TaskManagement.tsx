@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import type { ChangeEvent } from 'react';
 
 import { FormGroup } from '@design-system/components/FormGroup';
@@ -11,21 +12,19 @@ import { ListItem } from '@design-system/components/ListItem';
 import styles from './TaskManagement.module.scss';
 
 export function TaskManagement() {
-  const goal = '';
+  const [goal, setGoal] = useState('');
   const handleGoalChange = (e: ChangeEvent<HTMLInputElement>) => {
     e.preventDefault();
+    setGoal(e.target.value);
   };
 
-  const task = '';
+  const [task, setTask] = useState('');
   const handleTaskChange = (e: ChangeEvent<HTMLInputElement>) => {
     e.preventDefault();
+    setTask(e.target.value);
   };
 
-  const tasks = [
-    {
-      content: '',
-    },
-  ];
+  const [tasks] = useState<{ content: string }[]>([]);
 
   return (
     <div className={styles[`task-management`]}>
