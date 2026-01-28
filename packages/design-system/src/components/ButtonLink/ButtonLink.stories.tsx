@@ -1,5 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
+import { Icon } from '@design-system/components/Icon';
+
 import { ButtonLink } from './ButtonLink';
 
 const meta = {
@@ -23,6 +25,32 @@ export const ButtonLinkExample: Story = {
 export const ButtonLinkStrong: Story = {
   args: {
     children: 'ButtonLink',
+    strong: true,
+  },
+};
+
+export const ButtonLinkVariantPrimary: Story = {
+  args: {
+    children: 'ButtonLink',
+    variant: 'primary',
+  },
+};
+
+export const ButtonLinkSizeSmall: Story = {
+  args: {
+    children: 'ButtonLink',
+    size: 'small',
+  },
+};
+
+export const ButtonLinkIcon: Story = {
+  args: {
+    children: (
+      <>
+        <Icon icon="edit" />
+        ButtonLink
+      </>
+    ),
     strong: true,
   },
 };

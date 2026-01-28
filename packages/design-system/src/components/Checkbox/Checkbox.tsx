@@ -8,9 +8,12 @@ import type { Props, AS } from './Checkbox.types';
 const classnameDefault = 'ui-checkbox';
 
 function Checkbox<T extends React.ElementType = AS>(props: Props<T>) {
-  const { as = 'input', className, id, label, labelPosition, ...restProps } = props;
+  const { as = 'input', className, id, label, labelPosition, variant, size, ...restProps } = props;
 
-  const modifiers = {};
+  const modifiers = {
+    variant: variant && styles[`variant-${variant}`],
+    size: size && styles[`size-${size}`],
+  };
 
   const classname = createClassName({
     styles,
