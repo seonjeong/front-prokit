@@ -47,23 +47,27 @@ export function TaskManagement() {
   };
   const isTasksValid = tasks.length >= 1;
 
-  const [editingTask, setEditingTask] = useState<{ index: number; content: string } | null>(null);
+  const [editingTask, setEditingTask] = useState<{ index: number; draftContent: string } | null>(
+    null,
+  );
   const handleEditTaskClick = (index: number) => {
     const task = tasks.find((_, taskIndex) => taskIndex === index);
     if (!task) return;
 
     setEditingTask({
       index,
-      content: task.content,
+      draftContent: task.content,
     });
   };
   const handleEditTaskChange = (e: ChangeEvent<HTMLInputElement>) => {
-    setEditingTask((editingTask) => editingTask && { ...editingTask, content: e.target.value });
+    setEditingTask(
+      (editingTask) => editingTask && { ...editingTask, draftContent: e.target.value },
+    );
   };
   const handleConfirmTaskClick = () => {
     if (editingTask === null) return;
     setEditingTask(null);
-    updateTask(editingTask);
+    updateTask({ index: editingTask.index, content: editingTask.draftContent });
   };
 
   const isValid = isGoalValid && isTasksValid;
@@ -132,7 +136,7 @@ export function TaskManagement() {
               <Input
                 shape="normal"
                 variant="reverse"
-                value={editingTask.content}
+                value={editingTask.draftContent}
                 onChange={handleEditTaskChange}
               />
             </ListItem.Item>
