@@ -11,6 +11,8 @@ import { ListItem } from '@design-system/components/ListItem';
 
 import styles from './TaskManagement.module.scss';
 
+import type { Task, UpdateTaskParams, EditingTask } from './TaskManagement.types';
+
 export function TaskManagement() {
   const [goal, setGoal] = useState('');
   const handleGoalChange = (e: ChangeEvent<HTMLInputElement>) => {
@@ -27,14 +29,14 @@ export function TaskManagement() {
   };
   const isTaskValid = task.length && task.length <= 30;
 
-  const [tasks, setTasks] = useState<{ content: string }[]>([]);
+  const [tasks, setTasks] = useState<Task[]>([]);
   const addTask = () => {
     setTasks((tasks) => [...tasks, { content: task }]);
   };
   const deleteTask = (index: number) => {
     setTasks((tasks) => tasks.filter((_, taskIndex) => taskIndex !== index));
   };
-  const updateTask = ({ index, content }: { index: number; content: string }) => {
+  const updateTask = ({ index, content }: UpdateTaskParams) => {
     setTasks((tasks) => tasks.map((task, taskIndex) => (taskIndex === index ? { content } : task)));
   };
 
@@ -47,9 +49,7 @@ export function TaskManagement() {
   };
   const isTasksValid = tasks.length >= 1;
 
-  const [editingTask, setEditingTask] = useState<{ index: number; draftContent: string } | null>(
-    null,
-  );
+  const [editingTask, setEditingTask] = useState<EditingTask | null>(null);
   const handleEditTaskClick = (index: number) => {
     const task = tasks.find((_, taskIndex) => taskIndex === index);
     if (!task) return;
