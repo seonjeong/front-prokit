@@ -11,7 +11,7 @@ import { ListItem } from '@design-system/components/ListItem';
 
 import styles from './TaskManagement.module.scss';
 
-import type { Task, UpdateTaskParams, EditingTask } from './TaskManagement.types';
+import type { Task, UpdateTaskInput, EditingTask } from './TaskManagement.types';
 
 export function TaskManagement() {
   const [goal, setGoal] = useState('');
@@ -36,7 +36,7 @@ export function TaskManagement() {
   const deleteTask = (index: number) => {
     setTasks((tasks) => tasks.filter((_, taskIndex) => taskIndex !== index));
   };
-  const updateTask = ({ index, content }: UpdateTaskParams) => {
+  const updateTask = ({ index, content }: UpdateTaskInput) => {
     setTasks((tasks) => tasks.map((task, taskIndex) => (taskIndex === index ? { content } : task)));
   };
 
