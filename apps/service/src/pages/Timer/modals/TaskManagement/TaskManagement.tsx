@@ -51,15 +51,25 @@ export function TaskManagement() {
 
   const [editingTaskId, setEditingTaskId] = useState<number | null>(null);
   const [editingTaskDraft, setEditingTaskDraft] = useState<EditingTask | null>(null);
-  const handleEditTaskClick = (index: number) => {
-    const task = tasks.find((_, taskIndex) => taskIndex === index);
-    if (!task) return;
-
+  const startEdit = (index: number, task: Task) => {
     setEditingTaskId(index);
     setEditingTaskDraft({
       draftContent: task.content,
     });
   };
+  const confirmEdit = (index: number, editingDraft: EditingTask) => {
+    setEditingTaskId(null);
+    setEditingTaskDraft(null);
+    updateTask({ index, content: editingDraft.draftContent });
+  };
+
+  const handleEditTaskClick = (index: number) => {
+    const task = tasks.find((_, taskIndex) => taskIndex === index);
+    if (!task) return;
+
+    startEdit(index, task);
+  };
+
   const handleEditTaskChange = (e: ChangeEvent<HTMLInputElement>) => {
     setEditingTaskDraft(
       (editingTask) => editingTask && { ...editingTask, draftContent: e.target.value },
@@ -68,9 +78,7 @@ export function TaskManagement() {
   const handleConfirmTaskClick = () => {
     if (editingTaskId === null || editingTaskDraft === null) return;
 
-    setEditingTaskId(null);
-    setEditingTaskDraft(null);
-    updateTask({ index: editingTaskId, content: editingTaskDraft.draftContent });
+    confirmEdit(editingTaskId, editingTaskDraft);
   };
 
   const isValid = isGoalValid && isTasksValid;
