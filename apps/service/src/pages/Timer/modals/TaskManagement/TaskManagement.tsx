@@ -49,25 +49,28 @@ export function TaskManagement() {
   };
   const isTasksValid = tasks.length >= 1;
 
-  const [editingTask, setEditingTask] = useState<EditingTask | null>(null);
+  const [editingTaskId, setEditingTaskId] = useState<number | null>(null);
+  const [editingTaskDraft, setEditingTaskDraft] = useState<EditingTask | null>(null);
   const handleEditTaskClick = (index: number) => {
     const task = tasks.find((_, taskIndex) => taskIndex === index);
     if (!task) return;
 
-    setEditingTask({
-      index,
+    setEditingTaskId(index);
+    setEditingTaskDraft({
       draftContent: task.content,
     });
   };
   const handleEditTaskChange = (e: ChangeEvent<HTMLInputElement>) => {
-    setEditingTask(
+    setEditingTaskDraft(
       (editingTask) => editingTask && { ...editingTask, draftContent: e.target.value },
     );
   };
   const handleConfirmTaskClick = () => {
-    if (editingTask === null) return;
-    setEditingTask(null);
-    updateTask({ index: editingTask.index, content: editingTask.draftContent });
+    if (editingTaskId === null || editingTaskDraft === null) return;
+
+    setEditingTaskId(null);
+    setEditingTaskDraft(null);
+    updateTask({ index: editingTaskId, content: editingTaskDraft.draftContent });
   };
 
   const isValid = isGoalValid && isTasksValid;
@@ -100,7 +103,7 @@ export function TaskManagement() {
 
       <ListItem>
         {tasks.map((task, index) => {
-          return editingTask === null || editingTask.index !== index ? (
+          return editingTaskId === null || editingTaskId !== index ? (
             <ListItem.Item
               variant="primary"
               right={
@@ -136,7 +139,7 @@ export function TaskManagement() {
               <Input
                 shape="normal"
                 variant="reverse"
-                value={editingTask.draftContent}
+                value={editingTaskDraft?.draftContent}
                 onChange={handleEditTaskChange}
               />
             </ListItem.Item>

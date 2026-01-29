@@ -4,4 +4,4 @@ export type UpdateTaskInput = {
   content: string;
 };
 
-export type EditingTask = { index: number; draftContent: string } | null;
+export type EditingTask = { draftContent: string } | null;
