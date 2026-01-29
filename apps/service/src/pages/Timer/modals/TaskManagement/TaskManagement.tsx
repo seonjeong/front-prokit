@@ -34,9 +34,7 @@ export function TaskManagement() {
   const deleteTask = (index: number) => {
     setTasks((tasks) => tasks.filter((_, taskIndex) => taskIndex !== index));
   };
-  const updateTask = () => {
-    if (editedTask === null) return;
-    const { index, content } = editedTask;
+  const updateTask = ({ index, content }: { index: number; content: string }) => {
     setTasks((tasks) => tasks.map((task, taskIndex) => (taskIndex === index ? { content } : task)));
   };
 
@@ -63,8 +61,9 @@ export function TaskManagement() {
     setEditedTask((editedTask) => editedTask && { ...editedTask, content: e.target.value });
   };
   const handleConfirmTaskClick = () => {
+    if (editedTask === null) return;
     setEditedTask(null);
-    updateTask();
+    updateTask(editedTask);
   };
 
   const isValid = isGoalValid && isTasksValid;
