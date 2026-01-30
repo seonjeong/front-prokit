@@ -9,6 +9,8 @@ type LabelPosition = 'left' | 'right';
 export type OwnProps = {
   label?: ReactNode;
   labelPosition?: LabelPosition;
+  variant?: 'reverse';
+  size?: 'small';
 };
 
 export type Props<T extends React.ElementType> = PolymorphicProps<T, OwnProps>;

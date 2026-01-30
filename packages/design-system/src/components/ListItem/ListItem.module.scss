@@ -1,0 +1,52 @@
+@use '../../styles/variables.scss' as variables;
+
+.ui-list-item {
+}
+
+.ui-list-item .item {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  align-items: center;
+  padding: 18px 24px;
+  border-radius: 5px;
+  box-sizing: border-box;
+  margin-top: 16px;
+}
+
+.ui-list-item .item:first-child {
+  margin-top: 1px;
+}
+
+.ui-list-item .item .content {
+  flex: 1;
+}
+
+.ui-list-item .item .left {
+  justify-self: flex-start;
+  margin-right: 16px;
+}
+
+.ui-list-item .item .right {
+  justify-self: flex-end;
+  margin-left: 16px;
+}
+
+.ui-list-item.shape-default {
+  border-radius: 5px;
+}
+
+.ui-list-item .item.variant-primary {
+  background-color: variables.$primary;
+  color: variables.$gray0;
+}
+
+.ui-list-item .item.variant-muted {
+  background-color: #969da8;
+  color: variables.$gray0;
+}
+
+.ui-list-item .item.variant-subtle {
+  background-color: #e5e7eb;
+  color: #969da8;
+}

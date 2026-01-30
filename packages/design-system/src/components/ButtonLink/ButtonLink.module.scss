@@ -1,8 +1,10 @@
 @use '../../styles/variables.scss' as variables;
 
 .ui-button-link {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
   cursor: pointer;
+  color: variables.$gray600;
   box-sizing: border-box;
 }
 
@@ -18,15 +20,22 @@
 
 // shape
 .shape-default {
-  color: variables.$primary;
   @include variables.body;
-  @include variables.fontSemiBold;
+  @include variables.fontMedium;
 }
 
 // variant
 .variant-primary {
-  background: variables.$primary;
-  color: variables.$gray0;
+  color: variables.$primary;
+}
+
+.variant-primary:disabled {
+  color: #969da8;
+}
+
+// size
+.size-small {
+  @include variables.bodySmall;
 }
 
 // strong

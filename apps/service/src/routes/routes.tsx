@@ -4,6 +4,7 @@ import { GuestRoute, ProtectedRoute } from '@/auth';
 
 import { SignUp } from '@/pages/SignUp';
 import { Login } from '@/pages/Login';
+import { Timer } from '@/pages/Timer';
 
 import { ROUTES } from '@/constants/routes';
 
@@ -39,6 +40,14 @@ export const routes: Route[] = [
       <GuestRoute>
         <Login />
       </GuestRoute>
+    ),
+  },
+  {
+    path: ROUTES.TIMER,
+    element: (
+      <ProtectedRoute>
+        <Timer />
+      </ProtectedRoute>
     ),
   },
 ];
