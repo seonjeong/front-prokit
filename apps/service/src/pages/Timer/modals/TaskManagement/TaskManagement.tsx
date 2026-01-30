@@ -62,6 +62,9 @@ export function TaskManagement() {
     setEditingTaskDraft(null);
     updateTask({ index, content: editingDraft.draftContent });
   };
+  const updateEdit = (value: EditingDraft['draftContent']) => {
+    setEditingTaskDraft((editingTask) => editingTask && { ...editingTask, draftContent: value });
+  };
 
   const handleEditTaskClick = (index: number) => {
     const task = tasks.find((_, taskIndex) => taskIndex === index);
@@ -71,9 +74,7 @@ export function TaskManagement() {
   };
 
   const handleEditTaskChange = (e: ChangeEvent<HTMLInputElement>) => {
-    setEditingTaskDraft(
-      (editingTask) => editingTask && { ...editingTask, draftContent: e.target.value },
-    );
+    updateEdit(e.target.value);
   };
   const handleConfirmTaskClick = () => {
     if (editingTaskId === null || editingTaskDraft === null) return;
