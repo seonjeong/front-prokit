@@ -4,5 +4,6 @@ export type UpdateTaskInput = {
   content: string;
 };
 
-export type EditingDraft = { draftContent: string; isValid: boolean | null };
+export type EditingDraftStatus = 'pristine' | 'valid' | 'invalid';
+export type EditingDraft = { draftContent: string; status: EditingDraftStatus };
 export type EditingState = EditingDraft | null;

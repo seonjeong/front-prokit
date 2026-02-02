@@ -55,7 +55,7 @@ export function TaskManagement() {
     setEditingTaskId(index);
     setEditingTaskDraft({
       draftContent: task.content,
-      isValid: null,
+      status: 'pristine',
     });
   };
   const confirmEdit = (index: number, editingDraft: EditingDraft) => {
@@ -64,11 +64,10 @@ export function TaskManagement() {
     updateTask({ index, content: editingDraft.draftContent });
   };
   const updateEdit = (value: EditingDraft['draftContent']) => {
-    const isEditingTaskValid = !!(value.length && value.length <= 30);
-
+    const isValid = !!(value.length && value.length <= 30);
+    const status = isValid ? 'valid' : 'invalid';
     setEditingTaskDraft(
-      (editingTask) =>
-        editingTask && { ...editingTask, draftContent: value, isValid: isEditingTaskValid },
+      (editingTask) => editingTask && { ...editingTask, draftContent: value, status },
     );
   };
 
@@ -150,7 +149,7 @@ export function TaskManagement() {
                   <IconButton
                     icon="check"
                     reverse
-                    disabled={!editingTaskDraft?.isValid}
+                    disabled={editingTaskDraft?.status !== 'valid'}
                     onClick={handleConfirmTaskClick}
                   />
                 </>
@@ -159,7 +158,7 @@ export function TaskManagement() {
               <Input
                 shape="normal"
                 variant="reverse"
-                {...(!editingTaskDraft?.isValid ? { status: 'error' } : {})}
+                {...(editingTaskDraft?.status === 'invalid' ? { status: 'error' } : {})}
                 value={editingTaskDraft?.draftContent}
                 onChange={handleEditTaskChange}
               />
