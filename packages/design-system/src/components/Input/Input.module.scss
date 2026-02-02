@@ -6,7 +6,7 @@
 .root {
 }
 
-.ui-input input {
+.ui-input.shape-default input {
   display: inline-block;
   height: 44px;
   border-radius: 4px;
@@ -20,15 +20,42 @@
   box-sizing: border-box;
 }
 
-.ui-input input::placeholder {
+.ui-input.shape-default input::placeholder {
   color: #ccd0d6;
 }
 
 // status
-.ui-input.status-success input {
+.ui-input.shape-default.status-success input {
   border-color: variables.$success;
 }
 
-.ui-input.status-error input {
+.ui-input.shape-default.status-error input {
   border-color: variables.$error;
+}
+
+// size
+.ui-input.shape-default.size-large input {
+  height: 56px;
+  padding: 18px 24px;
+}
+
+.ui-input.shape-normal input {
+  @include variables.body;
+  @include variables.fontSemiBold;
+  background: transparent;
+  border: none;
+}
+
+.ui-input.shape-normal.size-large input {
+  font-size: 36px;
+  line-height: 46px;
+  @include variables.fontBold;
+}
+
+.ui-input.shape-normal input::placeholder {
+  color: #ccd0d6;
+}
+
+.ui-input.shape-normal.variant-reverse input {
+  color: variables.$gray0;
 }

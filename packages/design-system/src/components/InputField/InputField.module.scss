@@ -1,0 +1,20 @@
+.ui-input-field {
+  position: relative;
+}
+
+.ui-input-field input {
+  width: 100%;
+}
+.ui-input-field .adorment {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.ui-input-field .adorment.position-start {
+  left: 24px;
+}
+
+.ui-input-field .adorment.position-end {
+  right: 24px;
+}
