@@ -1,6 +1,7 @@
-export type Task = { content: string };
+export type TaskId = string;
+export type Task = { id: TaskId; content: string };
 export type UpdateTasksInput = {
-  index: number;
+  id: TaskId;
   content: string;
 };
 

@@ -12,12 +12,15 @@ import { ListItem } from '@design-system/components/ListItem';
 import styles from './TaskManagement.module.scss';
 
 import type {
+  TaskId,
   Task,
   UpdateTasksInput,
   EditingDraftMeta,
   EditingDraft,
   EditingState,
 } from './TaskManagement.types';
+
+const genreateId = (): TaskId => crypto.randomUUID();
 
 export function TaskManagement() {
   const [goal, setGoal] = useState('');
@@ -43,25 +46,26 @@ export function TaskManagement() {
 
   const [tasks, setTasks] = useState<Task[]>([]);
   const addTask = (task: string) => {
-    setTasks((tasks) => [...tasks, { content: task }]);
+    const id = genreateId();
+    setTasks((tasks) => [...tasks, { id, content: task }]);
   };
-  const removeTask = (index: number) => {
-    setTasks((tasks) => tasks.filter((_, taskIndex) => taskIndex !== index));
+  const removeTask = (id: TaskId) => {
+    setTasks((tasks) => tasks.filter((task) => task.id !== id));
   };
-  const updateTasks = ({ index, content }: UpdateTasksInput) => {
-    setTasks((tasks) => tasks.map((task, taskIndex) => (taskIndex === index ? { content } : task)));
+  const updateTasks = ({ id, content }: UpdateTasksInput) => {
+    setTasks((tasks) => tasks.map((task) => (task.id === id ? { ...task, content } : task)));
   };
 
   const handleAddTaskClick = (e: MouseEvent) => {
     e.preventDefault();
     addTask(task);
   };
-  const handleRemoveTaskClick = (index: number) => {
-    removeTask(index);
+  const handleRemoveTaskClick = (id: TaskId) => {
+    removeTask(id);
   };
   const isTasksValid = tasks.length >= 1;
 
-  const [editingTaskId, setEditingTaskId] = useState<number | null>(null);
+  const [editingTaskId, setEditingTaskId] = useState<TaskId | null>(null);
   const [editingTaskDraft, setEditingTaskDraft] = useState<EditingState>(null);
 
   const checkValidation = (value: string) => !!(value.length && value.length <= 30);
@@ -71,8 +75,8 @@ export function TaskManagement() {
     return !touched ? 'pristine' : isValid ? 'valid' : 'invalid';
   };
 
-  const startEdit = (index: number, task: Task) => {
-    setEditingTaskId(index);
+  const startEdit = (id: TaskId, task: Task) => {
+    setEditingTaskId(id);
     setEditingTaskDraft({
       draftContent: task.content,
       isValid: true,
@@ -83,8 +87,8 @@ export function TaskManagement() {
     setEditingTaskId(null);
     setEditingTaskDraft(null);
   };
-  const commitEdit = (index: number, editingDraft: EditingDraft) => {
-    updateTasks({ index, content: editingDraft.draftContent });
+  const commitEdit = (id: TaskId, editingDraft: EditingDraft) => {
+    updateTasks({ id, content: editingDraft.draftContent });
   };
   const updateEdit = (value: EditingDraft['draftContent']) => {
     const isValid = checkValidation(value);
@@ -93,18 +97,18 @@ export function TaskManagement() {
         editingTask && { ...editingTask, draftContent: value, touched: true, isValid },
     );
   };
-  const confirmEdit = (index: number, editingDraft: EditingDraft) => {
-    commitEdit(index, editingDraft);
+  const confirmEdit = (id: TaskId, editingDraft: EditingDraft) => {
+    commitEdit(id, editingDraft);
     endEdit();
   };
 
   const status = toDaftStatus(editingTaskDraft);
 
-  const handleEditTaskClick = (index: number) => {
-    const task = tasks.find((_, taskIndex) => taskIndex === index);
+  const handleEditTaskClick = (id: TaskId) => {
+    const task = tasks.find((task) => task.id === id);
     if (!task) return;
 
-    startEdit(index, task);
+    startEdit(id, task);
   };
 
   const handleEditTaskChange = (e: ChangeEvent<HTMLInputElement>) => {
@@ -145,8 +149,8 @@ export function TaskManagement() {
       </FormGroup>
 
       <ListItem>
-        {tasks.map((task, index) => {
-          return editingTaskId === null || editingTaskId !== index ? (
+        {tasks.map((task) => {
+          return editingTaskId === null || editingTaskId !== task.id ? (
             <ListItem.Item
               variant="primary"
               right={
@@ -155,14 +159,14 @@ export function TaskManagement() {
                     icon="edit"
                     reverse
                     onClick={() => {
-                      handleEditTaskClick(index);
+                      handleEditTaskClick(task.id);
                     }}
                   />
                   <IconButton
                     icon="trash"
                     reverse
                     onClick={() => {
-                      handleRemoveTaskClick(index);
+                      handleRemoveTaskClick(task.id);
                     }}
                   />
                 </>
