@@ -45,7 +45,7 @@ export function TaskManagement() {
   const addTask = () => {
     setTasks((tasks) => [...tasks, { content: task }]);
   };
-  const deleteTask = (index: number) => {
+  const removeTask = (index: number) => {
     setTasks((tasks) => tasks.filter((_, taskIndex) => taskIndex !== index));
   };
   const updateTasks = ({ index, content }: UpdateTasksInput) => {
@@ -56,8 +56,8 @@ export function TaskManagement() {
     e.preventDefault();
     addTask();
   };
-  const handleDeleteTaskClick = (index: number) => {
-    deleteTask(index);
+  const handleRemoveTaskClick = (index: number) => {
+    removeTask(index);
   };
   const isTasksValid = tasks.length >= 1;
 
@@ -153,7 +153,7 @@ export function TaskManagement() {
                     icon="trash"
                     reverse
                     onClick={() => {
-                      handleDeleteTaskClick(index);
+                      handleRemoveTaskClick(index);
                     }}
                   />
                 </>
