@@ -63,6 +63,14 @@ export function TaskManagement() {
 
   const [editingTaskId, setEditingTaskId] = useState<number | null>(null);
   const [editingTaskDraft, setEditingTaskDraft] = useState<EditingState>(null);
+
+  const checkValidation = (value: string) => !!(value.length && value.length <= 30);
+  const toDaftStatus = (draftMeta: null | EditingDraftMeta) => {
+    if (draftMeta === null) return 'pristine';
+    const { touched, isValid } = draftMeta;
+    return !touched ? 'pristine' : isValid ? 'valid' : 'invalid';
+  };
+
   const startEdit = (index: number, task: Task) => {
     setEditingTaskId(index);
     setEditingTaskDraft({
@@ -71,17 +79,6 @@ export function TaskManagement() {
       touched: true,
     });
   };
-  const confirmEdit = (index: number, editingDraft: EditingDraft) => {
-    updateTasks({ index, content: editingDraft.draftContent });
-    setEditingTaskId(null);
-    setEditingTaskDraft(null);
-  };
-  const checkValidation = (value: string) => !!(value.length && value.length <= 30);
-  const toDaftStatus = (draftMeta: null | EditingDraftMeta) => {
-    if (draftMeta === null) return 'pristine';
-    const { touched, isValid } = draftMeta;
-    return !touched ? 'pristine' : isValid ? 'valid' : 'invalid';
-  };
   const updateEdit = (value: EditingDraft['draftContent']) => {
     const isValid = checkValidation(value);
     setEditingTaskDraft(
@@ -89,6 +86,12 @@ export function TaskManagement() {
         editingTask && { ...editingTask, draftContent: value, touched: true, isValid },
     );
   };
+  const confirmEdit = (index: number, editingDraft: EditingDraft) => {
+    updateTasks({ index, content: editingDraft.draftContent });
+    setEditingTaskId(null);
+    setEditingTaskDraft(null);
+  };
+
   const status = toDaftStatus(editingTaskDraft);
 
   const handleEditTaskClick = (index: number) => {
