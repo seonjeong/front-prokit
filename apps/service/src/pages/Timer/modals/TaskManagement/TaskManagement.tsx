@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useLayoutEffect } from 'react';
 import type { ChangeEvent } from 'react';
 
 import { FormGroup } from '@design-system/components/FormGroup';
@@ -105,7 +105,7 @@ export function TaskManagement() {
     commitEdit(id, editingDraft);
     endEdit();
   };
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (editingTaskId === null) return;
     editingDraftElementRef.current?.focus();
   }, [editingTaskId]);
