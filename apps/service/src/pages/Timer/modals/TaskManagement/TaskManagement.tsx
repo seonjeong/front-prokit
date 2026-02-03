@@ -11,7 +11,13 @@ import { ListItem } from '@design-system/components/ListItem';
 
 import styles from './TaskManagement.module.scss';
 
-import type { Task, UpdateTaskInput, EditingDraft, EditingState } from './TaskManagement.types';
+import type {
+  Task,
+  UpdateTaskInput,
+  EditingDraftMeta,
+  EditingDraft,
+  EditingState,
+} from './TaskManagement.types';
 
 export function TaskManagement() {
   const [goal, setGoal] = useState('');
@@ -64,9 +70,9 @@ export function TaskManagement() {
     setEditingTaskDraft(null);
     updateTask({ index, content: editingDraft.draftContent });
   };
-  const toDaftStatus = (draftStatus: null | { touched: boolean; isValid: boolean }) => {
-    if (draftStatus === null) return 'pristine';
-    const { touched, isValid } = draftStatus;
+  const toDaftStatus = (draftMeta: null | EditingDraftMeta) => {
+    if (draftMeta === null) return 'pristine';
+    const { touched, isValid } = draftMeta;
     return !touched ? 'pristine' : isValid ? 'valid' : 'invalid';
   };
   const updateEdit = (value: EditingDraft['draftContent']) => {
