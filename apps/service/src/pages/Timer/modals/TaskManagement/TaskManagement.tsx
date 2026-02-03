@@ -1,4 +1,4 @@
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import type { ChangeEvent } from 'react';
 
 import { FormGroup } from '@design-system/components/FormGroup';
@@ -86,7 +86,6 @@ export function TaskManagement() {
       isValid: true,
       touched: true,
     });
-    editingDraftElementRef.current?.focus();
   };
   const endEdit = () => {
     setEditingTaskId(null);
@@ -106,6 +105,10 @@ export function TaskManagement() {
     commitEdit(id, editingDraft);
     endEdit();
   };
+  useEffect(() => {
+    if (editingTaskId === null) return;
+    editingDraftElementRef.current?.focus();
+  }, [editingTaskId]);
 
   const status = toDaftStatus(editingTaskDraft);
 
