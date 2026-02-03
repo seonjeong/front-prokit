@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import type { ChangeEvent } from 'react';
 
 import { FormGroup } from '@design-system/components/FormGroup';
@@ -34,6 +34,7 @@ export function TaskManagement() {
 
   const isGoalValid = goal.length && goal.length <= 30;
 
+  const $task = useRef<HTMLInputElement>(null);
   const [task, setTask] = useState('');
   const updateTask = (value: string) => {
     setTask(value);
@@ -47,6 +48,7 @@ export function TaskManagement() {
   const [tasks, setTasks] = useState<Task[]>([]);
   const addTask = (task: string) => {
     setTask('');
+    $task.current?.focus();
     const id = genreateId();
     setTasks((tasks) => [...tasks, { id, content: task }]);
   };
@@ -135,7 +137,13 @@ export function TaskManagement() {
 
       <FormGroup title="할 일 목록 ">
         <InputField>
-          <Input shape="default" size="large" value={task} onChange={handleTaskChange} />
+          <Input
+            shape="default"
+            size="large"
+            ref={$task}
+            value={task}
+            onChange={handleTaskChange}
+          />
           <InputField.Adorment position="end">
             <ButtonLink
               variant="primary"
