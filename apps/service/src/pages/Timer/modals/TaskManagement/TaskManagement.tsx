@@ -63,10 +63,12 @@ export function TaskManagement() {
     setEditingTaskDraft(null);
     updateTask({ index, content: editingDraft.draftContent });
   };
-  const toDaftStatus = (isValid: boolean) => (isValid ? 'valid' : 'invalid');
+  const toDaftStatus = (value: string) => {
+    const isValid = value.length && value.length <= 30;
+    return isValid ? 'valid' : 'invalid';
+  };
   const updateEdit = (value: EditingDraft['draftContent']) => {
-    const isValid = !!(value.length && value.length <= 30);
-    const status = toDaftStatus(isValid);
+    const status = toDaftStatus(value);
     setEditingTaskDraft(
       (editingTask) => editingTask && { ...editingTask, draftContent: value, status },
     );
