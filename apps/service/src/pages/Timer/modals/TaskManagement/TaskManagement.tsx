@@ -72,9 +72,9 @@ export function TaskManagement() {
     });
   };
   const confirmEdit = (index: number, editingDraft: EditingDraft) => {
+    updateTasks({ index, content: editingDraft.draftContent });
     setEditingTaskId(null);
     setEditingTaskDraft(null);
-    updateTasks({ index, content: editingDraft.draftContent });
   };
   const checkValidation = (value: string) => !!(value.length && value.length <= 30);
   const toDaftStatus = (draftMeta: null | EditingDraftMeta) => {
