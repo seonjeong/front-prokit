@@ -30,9 +30,14 @@ export const timersEndPoint = {
   postTimersTimerIdStop: '/timers',
 };
 
+const taskEndPoint = {
+  putStudyLogIdTasks: '/', // /{studyLogId}/tasks
+};
+
 export const endpoints = {
   health: healthEndPoint,
   signUp: signUpEndpoint,
   auth: authEndpoint,
   timers: timersEndPoint,
+  task: taskEndPoint,
 };
