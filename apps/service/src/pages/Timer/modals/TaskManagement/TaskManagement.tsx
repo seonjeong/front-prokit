@@ -79,6 +79,13 @@ export function TaskManagement() {
       touched: true,
     });
   };
+  const endEdit = () => {
+    setEditingTaskId(null);
+    setEditingTaskDraft(null);
+  };
+  const commitEdit = (index: number, editingDraft: EditingDraft) => {
+    updateTasks({ index, content: editingDraft.draftContent });
+  };
   const updateEdit = (value: EditingDraft['draftContent']) => {
     const isValid = checkValidation(value);
     setEditingTaskDraft(
@@ -87,9 +94,8 @@ export function TaskManagement() {
     );
   };
   const confirmEdit = (index: number, editingDraft: EditingDraft) => {
-    updateTasks({ index, content: editingDraft.draftContent });
-    setEditingTaskId(null);
-    setEditingTaskDraft(null);
+    commitEdit(index, editingDraft);
+    endEdit();
   };
 
   const status = toDaftStatus(editingTaskDraft);
