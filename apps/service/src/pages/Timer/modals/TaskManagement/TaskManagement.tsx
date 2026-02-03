@@ -68,6 +68,7 @@ export function TaskManagement() {
   };
   const isTasksValid = tasks.length >= 1;
 
+  const editingDraftElementRef = useRef<HTMLInputElement>(null);
   const [editingTaskId, setEditingTaskId] = useState<TaskId | null>(null);
   const [editingTaskDraft, setEditingTaskDraft] = useState<EditingState>(null);
 
@@ -85,6 +86,7 @@ export function TaskManagement() {
       isValid: true,
       touched: true,
     });
+    editingDraftElementRef.current?.focus();
   };
   const endEdit = () => {
     setEditingTaskId(null);
@@ -201,6 +203,7 @@ export function TaskManagement() {
                 shape="normal"
                 variant="reverse"
                 {...(status === 'invalid' ? { status: 'error' } : {})}
+                ref={editingDraftElementRef}
                 value={editingTaskDraft?.draftContent}
                 onChange={handleEditTaskChange}
               />
