@@ -34,7 +34,7 @@ export function TaskManagement() {
 
   const isGoalValid = goal.length && goal.length <= 30;
 
-  const $task = useRef<HTMLInputElement>(null);
+  const taskElementRef = useRef<HTMLInputElement>(null);
   const [task, setTask] = useState('');
   const updateTask = (value: string) => {
     setTask(value);
@@ -48,7 +48,7 @@ export function TaskManagement() {
   const [tasks, setTasks] = useState<Task[]>([]);
   const addTask = (task: string) => {
     setTask('');
-    $task.current?.focus();
+    taskElementRef.current?.focus();
     const id = genreateId();
     setTasks((tasks) => [...tasks, { id, content: task }]);
   };
@@ -140,7 +140,7 @@ export function TaskManagement() {
           <Input
             shape="default"
             size="large"
-            ref={$task}
+            ref={taskElementRef}
             value={task}
             onChange={handleTaskChange}
           />
