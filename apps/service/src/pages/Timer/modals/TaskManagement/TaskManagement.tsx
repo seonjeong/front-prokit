@@ -55,7 +55,8 @@ export function TaskManagement() {
     setEditingTaskId(index);
     setEditingTaskDraft({
       draftContent: task.content,
-      status: 'pristine',
+      isValid: true,
+      touched: true,
     });
   };
   const confirmEdit = (index: number, editingDraft: EditingDraft) => {
@@ -63,16 +64,19 @@ export function TaskManagement() {
     setEditingTaskDraft(null);
     updateTask({ index, content: editingDraft.draftContent });
   };
-  const toDaftStatus = (value: string) => {
-    const isValid = value.length && value.length <= 30;
-    return isValid ? 'valid' : 'invalid';
+  const toDaftStatus = (draftStatus: null | { touched: boolean; isValid: boolean }) => {
+    if (draftStatus === null) return 'pristine';
+    const { touched, isValid } = draftStatus;
+    return !touched ? 'pristine' : isValid ? 'valid' : 'invalid';
   };
   const updateEdit = (value: EditingDraft['draftContent']) => {
-    const status = toDaftStatus(value);
+    const isValid = !!(value.length && value.length <= 30);
     setEditingTaskDraft(
-      (editingTask) => editingTask && { ...editingTask, draftContent: value, status },
+      (editingTask) =>
+        editingTask && { ...editingTask, draftContent: value, touched: true, isValid },
     );
   };
+  const status = toDaftStatus(editingTaskDraft);
 
   const handleEditTaskClick = (index: number) => {
     const task = tasks.find((_, taskIndex) => taskIndex === index);
@@ -152,7 +156,7 @@ export function TaskManagement() {
                   <IconButton
                     icon="check"
                     reverse
-                    disabled={editingTaskDraft?.status !== 'valid'}
+                    disabled={status !== 'valid'}
                     onClick={handleConfirmTaskClick}
                   />
                 </>
@@ -161,7 +165,7 @@ export function TaskManagement() {
               <Input
                 shape="normal"
                 variant="reverse"
-                {...(editingTaskDraft?.status === 'invalid' ? { status: 'error' } : {})}
+                {...(status === 'invalid' ? { status: 'error' } : {})}
                 value={editingTaskDraft?.draftContent}
                 onChange={handleEditTaskChange}
               />
