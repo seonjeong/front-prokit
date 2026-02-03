@@ -46,6 +46,7 @@ export function TaskManagement() {
 
   const [tasks, setTasks] = useState<Task[]>([]);
   const addTask = (task: string) => {
+    setTask('');
     const id = genreateId();
     setTasks((tasks) => [...tasks, { id, content: task }]);
   };
