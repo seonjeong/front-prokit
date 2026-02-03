@@ -1,5 +1,5 @@
 export type Task = { content: string };
-export type UpdateTaskInput = {
+export type UpdateTasksInput = {
   index: number;
   content: string;
 };

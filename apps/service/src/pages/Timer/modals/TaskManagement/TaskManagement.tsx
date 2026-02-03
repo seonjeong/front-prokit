@@ -13,7 +13,7 @@ import styles from './TaskManagement.module.scss';
 
 import type {
   Task,
-  UpdateTaskInput,
+  UpdateTasksInput,
   EditingDraftMeta,
   EditingDraft,
   EditingState,
@@ -21,17 +21,23 @@ import type {
 
 export function TaskManagement() {
   const [goal, setGoal] = useState('');
+  const updateGoal = (value: string) => {
+    setGoal(value);
+  };
   const handleGoalChange = (e: ChangeEvent<HTMLInputElement>) => {
     e.preventDefault();
-    setGoal(e.target.value);
+    updateGoal(e.target.value);
   };
 
   const isGoalValid = goal.length && goal.length <= 30;
 
   const [task, setTask] = useState('');
+  const updateTask = (value: string) => {
+    setTask(value);
+  };
   const handleTaskChange = (e: ChangeEvent<HTMLInputElement>) => {
     e.preventDefault();
-    setTask(e.target.value);
+    updateTask(e.target.value);
   };
   const isTaskValid = task.length && task.length <= 30;
 
@@ -42,7 +48,7 @@ export function TaskManagement() {
   const deleteTask = (index: number) => {
     setTasks((tasks) => tasks.filter((_, taskIndex) => taskIndex !== index));
   };
-  const updateTask = ({ index, content }: UpdateTaskInput) => {
+  const updateTasks = ({ index, content }: UpdateTasksInput) => {
     setTasks((tasks) => tasks.map((task, taskIndex) => (taskIndex === index ? { content } : task)));
   };
 
@@ -68,7 +74,7 @@ export function TaskManagement() {
   const confirmEdit = (index: number, editingDraft: EditingDraft) => {
     setEditingTaskId(null);
     setEditingTaskDraft(null);
-    updateTask({ index, content: editingDraft.draftContent });
+    updateTasks({ index, content: editingDraft.draftContent });
   };
   const checkValidation = (value: string) => !!(value.length && value.length <= 30);
   const toDaftStatus = (draftMeta: null | EditingDraftMeta) => {
