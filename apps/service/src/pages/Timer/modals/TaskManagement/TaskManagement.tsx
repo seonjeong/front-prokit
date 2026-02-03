@@ -70,13 +70,14 @@ export function TaskManagement() {
     setEditingTaskDraft(null);
     updateTask({ index, content: editingDraft.draftContent });
   };
+  const checkValidation = (value: string) => !!(value.length && value.length <= 30);
   const toDaftStatus = (draftMeta: null | EditingDraftMeta) => {
     if (draftMeta === null) return 'pristine';
     const { touched, isValid } = draftMeta;
     return !touched ? 'pristine' : isValid ? 'valid' : 'invalid';
   };
   const updateEdit = (value: EditingDraft['draftContent']) => {
-    const isValid = !!(value.length && value.length <= 30);
+    const isValid = checkValidation(value);
     setEditingTaskDraft(
       (editingTask) =>
         editingTask && { ...editingTask, draftContent: value, touched: true, isValid },
