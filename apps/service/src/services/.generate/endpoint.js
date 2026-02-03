@@ -22,8 +22,17 @@ export const authEndpoint = {
   postAuthRefresh: '/auth/refresh',
 };
 
+export const timersEndPoint = {
+  getTimers: '/timers',
+  postTimers: '/timers',
+  putTimersTimerId: '/timers',
+  deleteTimersTimerId: '/timers',
+  postTimersTimerIdStop: '/timers',
+};
+
 export const endpoints = {
   health: healthEndPoint,
   signUp: signUpEndpoint,
   auth: authEndpoint,
+  timers: timersEndPoint,
 };
