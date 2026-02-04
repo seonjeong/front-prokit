@@ -2,6 +2,7 @@ import { useState, useRef, useLayoutEffect } from 'react';
 
 import { postTimers } from '@/services/api/timers';
 
+import { useGoal } from './useGoal';
 import { useTask } from './useTask';
 import { useTasks } from './useTasks';
 
@@ -14,12 +15,7 @@ import type {
 } from './TaskManagement.types';
 
 export const useTaskManagement = () => {
-  const [goal, setGoal] = useState('');
-  const updateGoal = (value: string) => {
-    setGoal(value);
-  };
-
-  const isGoalValid = goal.length && goal.length <= 30;
+  const { goal, updateGoal, isGoalValid } = useGoal();
 
   const { taskElementRef, task, updateTask, setTask, isTaskValid } = useTask();
 
