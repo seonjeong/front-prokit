@@ -8,10 +8,10 @@ import { useEditingTask } from './useEditingTask';
 export const useTaskManagement = () => {
   const { goal, updateGoal, isGoalValid } = useGoal();
 
-  const { taskElementRef, task, updateTask, setTask, isTaskValid } = useTask();
+  const { taskElementRef, task, updateTask, isTaskValid } = useTask();
 
   const { tasks, addTask, removeTask, updateTasks, isTasksValid } = useTasks({
-    setTask,
+    updateTask,
     taskElementRef,
   });
 

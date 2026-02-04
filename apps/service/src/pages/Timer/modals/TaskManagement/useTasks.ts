@@ -1,19 +1,19 @@
 import { useState } from 'react';
-import type { Dispatch, SetStateAction, RefObject } from 'react';
+import type { Dispatch, RefObject } from 'react';
 
 import type { TaskId, Task, UpdateTasksInput } from './TaskManagement.types';
 
 const genreateId = (): TaskId => crypto.randomUUID();
 
 export type Options = {
-  setTask: Dispatch<SetStateAction<string>>;
+  updateTask: Dispatch<string>;
   taskElementRef: RefObject<HTMLInputElement | null>;
 };
 
-export const useTasks = ({ setTask, taskElementRef }: Options) => {
+export const useTasks = ({ updateTask, taskElementRef }: Options) => {
   const [tasks, setTasks] = useState<Task[]>([]);
   const addTask = (task: string) => {
-    setTask('');
+    updateTask('');
     taskElementRef.current?.focus();
     const id = genreateId();
     setTasks((tasks) => [...tasks, { id, content: task }]);

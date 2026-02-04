@@ -8,5 +8,5 @@ export const useTask = () => {
   };
   const isTaskValid = task.length && task.length <= 30;
 
-  return { taskElementRef, task, updateTask, setTask, isTaskValid };
+  return { taskElementRef, task, updateTask, isTaskValid };
 };
