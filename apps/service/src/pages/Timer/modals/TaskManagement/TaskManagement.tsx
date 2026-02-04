@@ -15,11 +15,13 @@ import { useTaskManagement } from './useTaskManagement';
 import type { TaskId } from './TaskManagement.types';
 
 export function TaskManagement() {
+  const taskManagement = useTaskManagement()
+  
   const {
     // goal
     goal,
     updateGoal,
-  } = useTaskManagement();
+  } = taskManagement;
 
   const handleGoalChange = (e: ChangeEvent<HTMLInputElement>) => {
     e.preventDefault();
@@ -32,7 +34,7 @@ export function TaskManagement() {
     task,
     updateTask,
     isTaskValid,
-  } = useTaskManagement();
+  } = taskManagement;
 
   const handleTaskChange = (e: ChangeEvent<HTMLInputElement>) => {
     e.preventDefault();
@@ -44,7 +46,7 @@ export function TaskManagement() {
     tasks,
     addTask,
     removeTask,
-  } = useTaskManagement();
+  } = taskManagement;
 
   const handleAddTaskClick = (e: MouseEvent) => {
     e.preventDefault();
@@ -63,7 +65,7 @@ export function TaskManagement() {
     updateEdit,
     confirmEdit,
     status,
-  } = useTaskManagement();
+  } = taskManagement;
 
   const handleEditTaskClick = (id: TaskId) => {
     const task = tasks.find((task) => task.id === id);
@@ -87,7 +89,7 @@ export function TaskManagement() {
 
     // sumbit
     submit,
-  } = useTaskManagement();
+  } = taskManagement;
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
