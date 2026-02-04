@@ -19,32 +19,6 @@ export function TaskManagement() {
     // goal
     goal,
     updateGoal,
-
-    // task
-    taskElementRef,
-    task,
-    updateTask,
-    isTaskValid,
-
-    // tasks
-    tasks,
-    addTask,
-    removeTask,
-
-    // editingTask
-    editingDraftElementRef,
-    editingTaskId,
-    editingTaskDraft,
-    startEdit,
-    updateEdit,
-    confirmEdit,
-    status,
-
-    // isValid
-    isValid,
-
-    // sumbit
-    submit,
   } = useTaskManagement();
 
   const handleGoalChange = (e: ChangeEvent<HTMLInputElement>) => {
@@ -52,10 +26,25 @@ export function TaskManagement() {
     updateGoal(e.target.value);
   };
 
+  const {
+    // task
+    taskElementRef,
+    task,
+    updateTask,
+    isTaskValid,
+  } = useTaskManagement();
+
   const handleTaskChange = (e: ChangeEvent<HTMLInputElement>) => {
     e.preventDefault();
     updateTask(e.target.value);
   };
+
+  const {
+    // tasks
+    tasks,
+    addTask,
+    removeTask,
+  } = useTaskManagement();
 
   const handleAddTaskClick = (e: MouseEvent) => {
     e.preventDefault();
@@ -64,6 +53,17 @@ export function TaskManagement() {
   const handleRemoveTaskClick = (id: TaskId) => {
     removeTask(id);
   };
+
+  const {
+    // editingTask
+    editingDraftElementRef,
+    editingTaskId,
+    editingTaskDraft,
+    startEdit,
+    updateEdit,
+    confirmEdit,
+    status,
+  } = useTaskManagement();
 
   const handleEditTaskClick = (id: TaskId) => {
     const task = tasks.find((task) => task.id === id);
@@ -80,6 +80,14 @@ export function TaskManagement() {
 
     confirmEdit(editingTaskId, editingTaskDraft);
   };
+
+  const {
+    // isValid
+    isValid,
+
+    // sumbit
+    submit,
+  } = useTaskManagement();
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
