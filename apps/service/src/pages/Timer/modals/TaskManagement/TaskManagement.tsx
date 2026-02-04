@@ -1,5 +1,5 @@
 import { useState, useRef, useLayoutEffect } from 'react';
-import type { ChangeEvent } from 'react';
+import type { ChangeEvent, FormEvent } from 'react';
 
 import { FormGroup } from '@design-system/components/FormGroup';
 import { Input } from '@design-system/components/Input';
@@ -8,6 +8,8 @@ import { Button } from '@design-system/components/Button';
 import { ButtonLink } from '@design-system/components/ButtonLink';
 import { IconButton } from '@design-system/components/IconButton';
 import { ListItem } from '@design-system/components/ListItem';
+
+import { postTimers } from '@/services/api/timers';
 
 import styles from './TaskManagement.module.scss';
 
@@ -130,6 +132,20 @@ export function TaskManagement() {
 
   const isValid = isGoalValid && isTasksValid;
 
+  const submit = async () => {
+    await postTimers({
+      data: {
+        todayGoal: goal,
+        tasks: tasks.map(task => task.content)
+      },
+    });;
+  };
+
+  const handleSubmit = (e: FormEvent) => {
+    e.preventDefault();
+    submit();
+  };
+
   return (
     <div className={styles[`task-management`]}>
       <Input
@@ -216,7 +232,7 @@ export function TaskManagement() {
       </ListItem>
       <hr />
       <Button variant="secondary">취소 </Button>
-      <Button variant="primary" disabled={!isValid}>
+      <Button variant="primary" disabled={!isValid} onClick={handleSubmit}>
         타이머 시작하기
       </Button>
     </div>
