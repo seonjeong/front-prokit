@@ -11,10 +11,10 @@ export type Options = {
 export const useTasks = ({ resetTask }: Options) => {
   const [tasks, setTasks] = useState<Task[]>([]);
   const addTask = (task: string) => {
-    resetTask();
-
     const id = genreateId();
     setTasks((tasks) => [...tasks, { id, content: task }]);
+
+    resetTask();
   };
   const removeTask = (id: TaskId) => {
     setTasks((tasks) => tasks.filter((task) => task.id !== id));
