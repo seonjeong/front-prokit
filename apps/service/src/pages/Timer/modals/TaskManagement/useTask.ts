@@ -6,7 +6,11 @@ export const useTask = () => {
   const updateTask = (value: string) => {
     setTask(value);
   };
+  const resetTask = () => {
+    updateTask('');
+    taskElementRef.current?.focus();
+  };
   const isTaskValid = task.length && task.length <= 30;
 
-  return { taskElementRef, task, updateTask, isTaskValid };
+  return { taskElementRef, task, updateTask, resetTask, isTaskValid };
 };
