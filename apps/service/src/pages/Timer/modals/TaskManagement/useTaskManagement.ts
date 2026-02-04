@@ -21,7 +21,7 @@ export const useTaskManagement = () => {
 
   const isGoalValid = goal.length && goal.length <= 30;
 
-  const taskElementRef = useRef<HTMLInputElement>(null);
+  const taskElementRef = useRef<HTMLInputElement | null>(null);
   const [task, setTask] = useState('');
   const updateTask = (value: string) => {
     setTask(value);
@@ -43,7 +43,7 @@ export const useTaskManagement = () => {
   };
   const isTasksValid = tasks.length >= 1;
 
-  const editingDraftElementRef = useRef<HTMLInputElement>(null);
+  const editingDraftElementRef = useRef<HTMLInputElement | null>(null);
   const [editingTaskId, setEditingTaskId] = useState<TaskId | null>(null);
   const [editingTaskDraft, setEditingTaskDraft] = useState<EditingState>(null);
 
