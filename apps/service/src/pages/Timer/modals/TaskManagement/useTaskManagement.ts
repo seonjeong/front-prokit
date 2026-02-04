@@ -2,16 +2,15 @@ import { useState, useRef, useLayoutEffect } from 'react';
 
 import { postTimers } from '@/services/api/timers';
 
+import { useTasks } from './useTasks';
+
 import type {
   TaskId,
   Task,
-  UpdateTasksInput,
   EditingDraftMeta,
   EditingDraft,
   EditingState,
 } from './TaskManagement.types';
-
-const genreateId = (): TaskId => crypto.randomUUID();
 
 export const useTaskManagement = () => {
   const [goal, setGoal] = useState('');
@@ -28,20 +27,10 @@ export const useTaskManagement = () => {
   };
   const isTaskValid = task.length && task.length <= 30;
 
-  const [tasks, setTasks] = useState<Task[]>([]);
-  const addTask = (task: string) => {
-    setTask('');
-    taskElementRef.current?.focus();
-    const id = genreateId();
-    setTasks((tasks) => [...tasks, { id, content: task }]);
-  };
-  const removeTask = (id: TaskId) => {
-    setTasks((tasks) => tasks.filter((task) => task.id !== id));
-  };
-  const updateTasks = ({ id, content }: UpdateTasksInput) => {
-    setTasks((tasks) => tasks.map((task) => (task.id === id ? { ...task, content } : task)));
-  };
-  const isTasksValid = tasks.length >= 1;
+  const { tasks, addTask, removeTask, updateTasks, isTasksValid } = useTasks({
+    setTask,
+    taskElementRef,
+  });
 
   const editingDraftElementRef = useRef<HTMLInputElement | null>(null);
   const [editingTaskId, setEditingTaskId] = useState<TaskId | null>(null);
