@@ -64,7 +64,7 @@ export function TaskManagement(props: Props) {
     tasks,
     addTask,
     removeTask,
-    toggleCompletedTask,
+    toggleTaskCompleted,
   } = taskManagement;
 
   const handleAddTaskClick = (e: MouseEvent) => {
@@ -75,7 +75,7 @@ export function TaskManagement(props: Props) {
     removeTask(id);
   };
   const handleToggleCompletedTaskChange = (id: TaskId, checked: boolean) => {
-    toggleCompletedTask({ id, checked });
+    toggleTaskCompleted({ id, checked });
   };
 
   const {

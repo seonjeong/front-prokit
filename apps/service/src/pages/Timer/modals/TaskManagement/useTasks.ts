@@ -30,11 +30,11 @@ export const useTasks = ({ tasks: tasksOptions, onResetNewTaskForm }: Options) =
   };
   const isTasksValid = tasks.length >= 1;
 
-  const toggleCompletedTask = ({ id, checked }: ToggleCompletedTaskInput) => {
+  const toggleTaskCompleted = ({ id, checked }: ToggleCompletedTaskInput) => {
     setTasks((tasks) =>
       tasks.map((task) => (task.id === id ? { ...task, isCompleted: checked } : task)),
     );
   };
 
-  return { tasks, addTask, removeTask, updateTasks, isTasksValid, toggleCompletedTask };
+  return { tasks, addTask, removeTask, updateTasks, isTasksValid, toggleTaskCompleted };
 };
