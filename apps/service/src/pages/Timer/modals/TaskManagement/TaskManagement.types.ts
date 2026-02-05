@@ -6,7 +6,7 @@ export type UpdateTasksInput = {
 };
 export type ToggleCompletedTaskInput = {
   id: TaskId;
-  checked: boolean;
+  isCompleted: boolean;
 };
 
 export type EditingDraftStatus = 'pristine' | 'valid' | 'invalid';

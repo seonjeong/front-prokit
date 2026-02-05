@@ -75,7 +75,7 @@ export function TaskManagement(props: Props) {
     removeTask(id);
   };
   const handleToggleCompletedTaskChange = (id: TaskId, checked: boolean) => {
-    toggleTaskCompleted({ id, checked });
+    toggleTaskCompleted({ id, isCompleted: checked });
   };
 
   const {
