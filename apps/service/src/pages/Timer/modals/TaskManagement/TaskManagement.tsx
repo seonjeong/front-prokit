@@ -3,6 +3,7 @@ import type { ChangeEvent, FormEvent } from 'react';
 
 import { FormGroup } from '@design-system/components/FormGroup';
 import { Input } from '@design-system/components/Input';
+import { Checkbox } from '@design-system/components/Checkbox';
 import { InputField } from '@design-system/components/InputField';
 import { Button } from '@design-system/components/Button';
 import { ButtonLink } from '@design-system/components/ButtonLink';
@@ -72,6 +73,7 @@ export function TaskManagement(props: Props) {
   const handleRemoveTaskClick = (id: TaskId) => {
     removeTask(id);
   };
+  const handleToggleCompletedTaskChange = (e: ChangeEvent<HTMLInputElement>) => {};
 
   const {
     // editingTask
@@ -153,6 +155,24 @@ export function TaskManagement(props: Props) {
 
       <ListItem>
         {tasks.map((task) => {
+          if (mode === 'complete') {
+            return (
+              <ListItem.Item
+                variant={task.isCompleted ? 'subtle' : 'primary'}
+                right={
+                  <>
+                    <Checkbox
+                      checked={task.isCompleted}
+                      onChange={handleToggleCompletedTaskChange}
+                    />
+                  </>
+                }
+              >
+                {task.content}
+              </ListItem.Item>
+            );
+          }
+
           return editingTaskId === null || editingTaskId !== task.id ? (
             <ListItem.Item
               variant="primary"

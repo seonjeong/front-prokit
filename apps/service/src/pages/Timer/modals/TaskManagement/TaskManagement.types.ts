@@ -1,5 +1,5 @@
 export type TaskId = string;
-export type Task = { id: TaskId; content: string };
+export type Task = { id: TaskId; content: string; isCompleted?: boolean };
 export type UpdateTasksInput = {
   id: TaskId;
   content: string;
