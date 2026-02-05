@@ -4,6 +4,10 @@ export type UpdateTasksInput = {
   id: TaskId;
   content: string;
 };
+export type ToggleCompletedTaskInput = {
+  id: TaskId;
+  checked: boolean;
+};
 
 export type EditingDraftStatus = 'pristine' | 'valid' | 'invalid';
 export type EditingDraftMeta = { isValid: boolean; touched: boolean };

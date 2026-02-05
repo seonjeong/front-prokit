@@ -1,6 +1,11 @@
 import { useState } from 'react';
 
-import type { TaskId, Task, UpdateTasksInput } from './TaskManagement.types';
+import type {
+  TaskId,
+  Task,
+  UpdateTasksInput,
+  ToggleCompletedTaskInput,
+} from './TaskManagement.types';
 
 const genreateId = (): TaskId => crypto.randomUUID();
 
@@ -25,5 +30,11 @@ export const useTasks = ({ tasks: tasksOptions, onResetNewTaskForm }: Options) =
   };
   const isTasksValid = tasks.length >= 1;
 
-  return { tasks, addTask, removeTask, updateTasks, isTasksValid };
+  const toggleCompletedTask = ({ id, checked }: ToggleCompletedTaskInput) => {
+    setTasks((tasks) =>
+      tasks.map((task) => (task.id === id ? { ...task, isCompleted: checked } : task)),
+    );
+  };
+
+  return { tasks, addTask, removeTask, updateTasks, isTasksValid, toggleCompletedTask };
 };

@@ -19,7 +19,7 @@ export const useTaskManagement = (options: Options) => {
 
   const { taskElementRef, task, updateTask, resetTask, isTaskValid } = useTask();
 
-  const { tasks, addTask, removeTask, updateTasks, isTasksValid } = useTasks({
+  const { tasks, addTask, removeTask, updateTasks, isTasksValid, toggleCompletedTask } = useTasks({
     ...(data ? { tasks: data.tasks } : {}),
     onResetNewTaskForm: resetTask,
   });
@@ -67,6 +67,7 @@ export const useTaskManagement = (options: Options) => {
     removeTask,
     updateTasks,
     isTasksValid,
+    toggleCompletedTask,
 
     // editingTask
     editingDraftElementRef,
