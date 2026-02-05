@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import type { ChangeEvent, FormEvent } from 'react';
 
 import { FormGroup } from '@design-system/components/FormGroup';
@@ -14,6 +15,8 @@ import { useTaskManagement } from './useTaskManagement';
 
 import type { TaskId } from './TaskManagement.types';
 
+type Mode = 'organize' | 'complete';
+
 type Props = {
   data: {
     goal: string;
@@ -23,6 +26,11 @@ type Props = {
 
 export function TaskManagement(props: Props) {
   const { data } = props;
+
+  const [mode, setMode] = useState<Mode>(!data ? 'organize' : 'complete');
+  const handleModeChange = () => {
+    setMode('organize');
+  };
 
   const taskManagement = useTaskManagement({ data });
 
@@ -115,7 +123,13 @@ export function TaskManagement(props: Props) {
         onChange={handleGoalChange}
       />
 
-      <FormGroup title="할 일 목록 ">
+      <FormGroup
+        title={
+          <FormGroup.Title right={<button onClick={handleModeChange}>할 일 수정</button>}>
+            할 일 목록
+          </FormGroup.Title>
+        }
+      >
         <InputField>
           <Input
             shape="default"
