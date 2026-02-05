@@ -11,7 +11,7 @@ export const useTaskManagement = () => {
   const { taskElementRef, task, updateTask, resetTask, isTaskValid } = useTask();
 
   const { tasks, addTask, removeTask, updateTasks, isTasksValid } = useTasks({
-    onResetTask: resetTask,
+    onResetNewTaskForm: resetTask,
   });
 
   const {
