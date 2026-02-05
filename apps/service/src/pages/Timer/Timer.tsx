@@ -24,6 +24,11 @@ function Timer() {
     setStatus(status);
   };
 
+  const [isOpenTaskManagement, setIsOpenTaskManagement] = useState<boolean>(false);
+  const handleOpenTaskManagementClick = () => {
+    setIsOpenTaskManagement(true);
+  };
+
   const [studyLogTask, setStudyLogTask] = useState<StudyLogData | null>(null);
 
   const getStudyLogsStudyLogIdData = async () => {
@@ -69,7 +74,10 @@ function Timer() {
       >
         stop
       </button>
-      {(status === 'play' || status === 'pause') && <TaskManagement data={studyLogTask} />}
+      <button onClick={handleOpenTaskManagementClick}>할일 목록 </button>
+      {(status === 'play' || status === 'pause' || isOpenTaskManagement) && (
+        <TaskManagement data={studyLogTask} />
+      )}
     </>
   );
 }
