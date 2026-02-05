@@ -10,11 +10,11 @@ import type {
 } from './TaskManagement.types';
 
 type Options = {
-  updateTasks: (value: UpdateTasksInput) => void;
+  onConfirm: (value: UpdateTasksInput) => void;
 };
 
 export const useEditingTask = (options: Options) => {
-  const { updateTasks } = options;
+  const { onConfirm } = options;
 
   const editingDraftElementRef = useRef<HTMLInputElement | null>(null);
   const [editingTaskId, setEditingTaskId] = useState<TaskId | null>(null);
@@ -40,7 +40,7 @@ export const useEditingTask = (options: Options) => {
     setEditingTaskDraft(null);
   };
   const commitEdit = (id: TaskId, editingDraft: EditingDraft) => {
-    updateTasks({ id, content: editingDraft.draftContent });
+    onConfirm({ id, content: editingDraft.draftContent });
   };
   const updateEdit = (value: EditingDraft['draftContent']) => {
     const isValid = checkValidation(value);
