@@ -11,7 +11,7 @@ export const useTaskManagement = () => {
   const { taskElementRef, task, updateTask, resetTask, isTaskValid } = useTask();
 
   const { tasks, addTask, removeTask, updateTasks, isTasksValid } = useTasks({
-    resetTask,
+    onResetTask: resetTask,
   });
 
   const {
@@ -25,7 +25,7 @@ export const useTaskManagement = () => {
     confirmEdit,
     status,
   } = useEditingTask({
-    updateTasks,
+    onConfirm: updateTasks,
   });
 
   const isValid = isGoalValid && isTasksValid;
