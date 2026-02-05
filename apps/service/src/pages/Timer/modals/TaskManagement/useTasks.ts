@@ -5,11 +5,12 @@ import type { TaskId, Task, UpdateTasksInput } from './TaskManagement.types';
 const genreateId = (): TaskId => crypto.randomUUID();
 
 export type Options = {
+  tasks?: { id: string; content: string; isCompleted: boolean }[];
   onResetNewTaskForm: () => void;
 };
 
-export const useTasks = ({ onResetNewTaskForm }: Options) => {
-  const [tasks, setTasks] = useState<Task[]>([]);
+export const useTasks = ({ tasks: tasksOptions, onResetNewTaskForm }: Options) => {
+  const [tasks, setTasks] = useState<Task[]>(tasksOptions || []);
   const addTask = (task: string) => {
     const id = genreateId();
     setTasks((tasks) => [...tasks, { id, content: task }]);

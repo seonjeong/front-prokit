@@ -14,9 +14,18 @@ import { useTaskManagement } from './useTaskManagement';
 
 import type { TaskId } from './TaskManagement.types';
 
-export function TaskManagement() {
-  const taskManagement = useTaskManagement()
-  
+type Props = {
+  data: {
+    goal: string;
+    tasks: { id: string; content: string; isCompleted: boolean }[];
+  } | null;
+};
+
+export function TaskManagement(props: Props) {
+  const { data } = props;
+
+  const taskManagement = useTaskManagement({ data });
+
   const {
     // goal
     goal,

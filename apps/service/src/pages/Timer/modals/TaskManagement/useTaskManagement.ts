@@ -5,12 +5,22 @@ import { useTask } from './useTask';
 import { useTasks } from './useTasks';
 import { useEditingTask } from './useEditingTask';
 
-export const useTaskManagement = () => {
+type Options = {
+  data: {
+    goal: string;
+    tasks: { id: string; content: string; isCompleted: boolean }[];
+  } | null;
+};
+
+export const useTaskManagement = (options: Options) => {
+  const { data } = options;
+
   const { goal, updateGoal, isGoalValid } = useGoal();
 
   const { taskElementRef, task, updateTask, resetTask, isTaskValid } = useTask();
 
   const { tasks, addTask, removeTask, updateTasks, isTasksValid } = useTasks({
+    ...(data ? { tasks: data.tasks } : {}),
     onResetNewTaskForm: resetTask,
   });
 
