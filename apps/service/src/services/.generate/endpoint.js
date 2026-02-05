@@ -30,8 +30,14 @@ export const timersEndPoint = {
   postTimersTimerIdStop: '/timers',
 };
 
-const taskEndPoint = {
+export const taskEndPoint = {
   putStudyLogIdTasks: '/', // /{studyLogId}/tasks
+};
+
+export const studyLogsEndPoint = {
+  getStudyLogs: '/study-logs',
+  getStudyLogsStudyLogId: '/study-logs',
+  deleteStudyLogsStudyLogId: '/study-logs',
 };
 
 export const endpoints = {
@@ -40,4 +46,5 @@ export const endpoints = {
   auth: authEndpoint,
   timers: timersEndPoint,
   task: taskEndPoint,
+  studyLogs: studyLogsEndPoint,
 };
