@@ -22,8 +22,29 @@ export const authEndpoint = {
   postAuthRefresh: '/auth/refresh',
 };
 
+export const timersEndPoint = {
+  getTimers: '/timers',
+  postTimers: '/timers',
+  putTimersTimerId: '/timers',
+  deleteTimersTimerId: '/timers',
+  postTimersTimerIdStop: '/timers',
+};
+
+export const taskEndPoint = {
+  putStudyLogIdTasks: '/', // /{studyLogId}/tasks
+};
+
+export const studyLogsEndPoint = {
+  getStudyLogs: '/study-logs',
+  getStudyLogsStudyLogId: '/study-logs',
+  deleteStudyLogsStudyLogId: '/study-logs',
+};
+
 export const endpoints = {
   health: healthEndPoint,
   signUp: signUpEndpoint,
   auth: authEndpoint,
+  timers: timersEndPoint,
+  task: taskEndPoint,
+  studyLogs: studyLogsEndPoint,
 };

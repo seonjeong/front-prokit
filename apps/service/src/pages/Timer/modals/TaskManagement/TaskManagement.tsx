@@ -1,8 +1,9 @@
 import { useState } from 'react';
-import type { ChangeEvent } from 'react';
+import type { ChangeEvent, FormEvent } from 'react';
 
 import { FormGroup } from '@design-system/components/FormGroup';
 import { Input } from '@design-system/components/Input';
+import { Checkbox } from '@design-system/components/Checkbox';
 import { InputField } from '@design-system/components/InputField';
 import { Button } from '@design-system/components/Button';
 import { ButtonLink } from '@design-system/components/ButtonLink';
@@ -11,66 +12,88 @@ import { ListItem } from '@design-system/components/ListItem';
 
 import styles from './TaskManagement.module.scss';
 
-import type { Task, UpdateTaskInput, EditingDraft, EditingState } from './TaskManagement.types';
+import { useTaskManagement } from './useTaskManagement';
 
-export function TaskManagement() {
-  const [goal, setGoal] = useState('');
+import type { TaskId } from './TaskManagement.types';
+
+type Mode = 'organize' | 'complete';
+
+type Props = {
+  data: {
+    goal: string;
+    tasks: { id: string; content: string; isCompleted: boolean }[];
+  } | null;
+};
+
+export function TaskManagement(props: Props) {
+  const { data } = props;
+
+  const [mode, setMode] = useState<Mode>(!data ? 'organize' : 'complete');
+  const handleModeChange = () => {
+    setMode('organize');
+  };
+
+  const taskManagement = useTaskManagement({ data });
+
+  const {
+    // goal
+    goal,
+    updateGoal,
+  } = taskManagement;
+
   const handleGoalChange = (e: ChangeEvent<HTMLInputElement>) => {
     e.preventDefault();
-    setGoal(e.target.value);
+    updateGoal(e.target.value);
   };
 
-  const isGoalValid = goal.length && goal.length <= 30;
+  const {
+    // task
+    taskElementRef,
+    task,
+    updateTask,
+    isTaskValid,
+  } = taskManagement;
 
-  const [task, setTask] = useState('');
   const handleTaskChange = (e: ChangeEvent<HTMLInputElement>) => {
     e.preventDefault();
-    setTask(e.target.value);
+    updateTask(e.target.value);
   };
-  const isTaskValid = task.length && task.length <= 30;
 
-  const [tasks, setTasks] = useState<Task[]>([]);
-  const addTask = () => {
-    setTasks((tasks) => [...tasks, { content: task }]);
-  };
-  const deleteTask = (index: number) => {
-    setTasks((tasks) => tasks.filter((_, taskIndex) => taskIndex !== index));
-  };
-  const updateTask = ({ index, content }: UpdateTaskInput) => {
-    setTasks((tasks) => tasks.map((task, taskIndex) => (taskIndex === index ? { content } : task)));
-  };
+  const {
+    // tasks
+    tasks,
+    addTask,
+    removeTask,
+    toggleTaskCompleted,
+  } = taskManagement;
 
   const handleAddTaskClick = (e: MouseEvent) => {
     e.preventDefault();
-    addTask();
+    addTask(task);
   };
-  const handleDeleteTaskClick = (index: number) => {
-    deleteTask(index);
+  const handleRemoveTaskClick = (id: TaskId) => {
+    removeTask(id);
   };
-  const isTasksValid = tasks.length >= 1;
-
-  const [editingTaskId, setEditingTaskId] = useState<number | null>(null);
-  const [editingTaskDraft, setEditingTaskDraft] = useState<EditingState>(null);
-  const startEdit = (index: number, task: Task) => {
-    setEditingTaskId(index);
-    setEditingTaskDraft({
-      draftContent: task.content,
-    });
-  };
-  const confirmEdit = (index: number, editingDraft: EditingDraft) => {
-    setEditingTaskId(null);
-    setEditingTaskDraft(null);
-    updateTask({ index, content: editingDraft.draftContent });
-  };
-  const updateEdit = (value: EditingDraft['draftContent']) => {
-    setEditingTaskDraft((editingTask) => editingTask && { ...editingTask, draftContent: value });
+  const handleToggleCompletedTaskChange = (id: TaskId, checked: boolean) => {
+    toggleTaskCompleted({ id, isCompleted: checked });
   };
 
-  const handleEditTaskClick = (index: number) => {
-    const task = tasks.find((_, taskIndex) => taskIndex === index);
+  const {
+    // editingTask
+    editingDraftElementRef,
+    editingTaskId,
+    editingTaskDraft,
+    startEdit,
+    updateEdit,
+    confirmEdit,
+    status,
+  } = taskManagement;
+
+  const handleEditTaskClick = (id: TaskId) => {
+    const task = tasks.find((task) => task.id === id);
     if (!task) return;
 
-    startEdit(index, task);
+    startEdit(id, task);
   };
 
   const handleEditTaskChange = (e: ChangeEvent<HTMLInputElement>) => {
@@ -82,7 +105,18 @@ export function TaskManagement() {
     confirmEdit(editingTaskId, editingTaskDraft);
   };
 
-  const isValid = isGoalValid && isTasksValid;
+  const {
+    // isValid
+    isValid,
+
+    // sumbit
+    submit,
+  } = taskManagement;
+
+  const handleSubmit = (e: FormEvent) => {
+    e.preventDefault();
+    submit();
+  };
 
   return (
     <div className={styles[`task-management`]}>
@@ -94,9 +128,21 @@ export function TaskManagement() {
         onChange={handleGoalChange}
       />
 
-      <FormGroup title="할 일 목록 ">
+      <FormGroup
+        title={
+          <FormGroup.Title right={<button onClick={handleModeChange}>할 일 수정</button>}>
+            할 일 목록
+          </FormGroup.Title>
+        }
+      >
         <InputField>
-          <Input shape="default" size="large" value={task} onChange={handleTaskChange} />
+          <Input
+            shape="default"
+            size="large"
+            ref={taskElementRef}
+            value={task}
+            onChange={handleTaskChange}
+          />
           <InputField.Adorment position="end">
             <ButtonLink
               variant="primary"
@@ -111,8 +157,28 @@ export function TaskManagement() {
       </FormGroup>
 
       <ListItem>
-        {tasks.map((task, index) => {
-          return editingTaskId === null || editingTaskId !== index ? (
+        {tasks.map((task) => {
+          if (mode === 'complete') {
+            return (
+              <ListItem.Item
+                variant={task.isCompleted ? 'subtle' : 'primary'}
+                right={
+                  <>
+                    <Checkbox
+                      checked={task.isCompleted}
+                      onChange={(e: ChangeEvent<HTMLInputElement>) => {
+                        handleToggleCompletedTaskChange(task.id, e.target.checked);
+                      }}
+                    />
+                  </>
+                }
+              >
+                {task.content}
+              </ListItem.Item>
+            );
+          }
+
+          return editingTaskId === null || editingTaskId !== task.id ? (
             <ListItem.Item
               variant="primary"
               right={
@@ -121,14 +187,14 @@ export function TaskManagement() {
                     icon="edit"
                     reverse
                     onClick={() => {
-                      handleEditTaskClick(index);
+                      handleEditTaskClick(task.id);
                     }}
                   />
                   <IconButton
                     icon="trash"
                     reverse
                     onClick={() => {
-                      handleDeleteTaskClick(index);
+                      handleRemoveTaskClick(task.id);
                     }}
                   />
                 </>
@@ -141,13 +207,20 @@ export function TaskManagement() {
               variant="primary"
               right={
                 <>
-                  <IconButton icon="check" reverse onClick={handleConfirmTaskClick} />
+                  <IconButton
+                    icon="check"
+                    reverse
+                    disabled={status !== 'valid'}
+                    onClick={handleConfirmTaskClick}
+                  />
                 </>
               }
             >
               <Input
                 shape="normal"
                 variant="reverse"
+                {...(status === 'invalid' ? { status: 'error' } : {})}
+                ref={editingDraftElementRef}
                 value={editingTaskDraft?.draftContent}
                 onChange={handleEditTaskChange}
               />
@@ -157,7 +230,7 @@ export function TaskManagement() {
       </ListItem>
       <hr />
       <Button variant="secondary">취소 </Button>
-      <Button variant="primary" disabled={!isValid}>
+      <Button variant="primary" disabled={!isValid} onClick={handleSubmit}>
         타이머 시작하기
       </Button>
     </div>
