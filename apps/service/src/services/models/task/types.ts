@@ -1,0 +1,31 @@
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+//// PutStudyLogIdTasks ////////////////////
+
+export interface PutStudyLogIdTasksParams {
+  [key: string]: unknown;
+  studyLogId: string;
+}
+export interface PutStudyLogIdTasksQuery {
+  [key: string]: unknown;
+}
+export interface PutStudyLogIdTasksBody {
+  [key: string]: unknown;
+}
+export interface PutStudyLogIdTasksRequestDto {
+  params?: PutStudyLogIdTasksParams;
+  query?: PutStudyLogIdTasksQuery;
+  body?: PutStudyLogIdTasksBody;
+}
+
+export interface PutStudyLogIdTasksResponseDto {
+  tasks: {
+    content: string;
+    isCompleted: boolean;
+  }[];
+}
+
+export interface PutStudyLogIdTasksModel {}
+
+//// PutStudyLogIdTasks -- /////////////////
